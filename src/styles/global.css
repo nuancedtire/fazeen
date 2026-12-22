@@ -8,7 +8,7 @@
     --bg-elev: #12161f;
     --fg: #e6e7ea;
     --fg-muted: #9098a6;
-    --fg-subtle: #5f6773;
+    --fg-subtle: #838c9b;
     --accent: #5fa8d3;
     --accent-warm: #e8b86d;
     --rule: #1e2430;
@@ -19,9 +19,9 @@
     --bg-elev: #efebe4;
     --fg: #1a1d23;
     --fg-muted: #4b5363;
-    --fg-subtle: #8b93a1;
+    --fg-subtle: #636b79;
     --accent: #2e5c8a;
-    --accent-warm: #b6873a;
+    --accent-warm: #87601c;
     --rule: #e4dfd6;
 }
 
@@ -40,185 +40,331 @@
     --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* ─── Base ─── */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
+/*
+ * Everything below lives in a cascade layer so Tailwind utilities can override it.
+ * Unlayered rules would silently beat every utility class.
+ */
+@layer base {
+    /* ─── Base ─── */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
 
-html {
-    font-family: var(--font-sans);
-    background-color: var(--bg);
-    color: var(--fg);
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
+    html {
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--fg);
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
 
-/* Selection color */
-::selection {
-    background: color-mix(in srgb, var(--accent) 25%, transparent);
-    color: var(--fg);
-}
+    /* Selection color */
+    ::selection {
+        background: color-mix(in srgb, var(--accent) 25%, transparent);
+        color: var(--fg);
+    }
 
-body {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    line-height: 1.6;
-}
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.6;
+    }
 
-/* ─── Focus Rings ─── */
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 2px;
-}
+    /* ─── Focus Rings ─── */
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
 
-/* ─── Skip to content ─── */
-.skip-to-content {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-.skip-to-content:focus {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: auto;
-    height: auto;
-    padding: 0.5rem 1rem;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    background: var(--accent);
-    color: var(--bg);
-    font-size: 0.875rem;
-    font-weight: 600;
-    z-index: 9999;
-    text-decoration: none;
-    border-radius: 0 0 4px 0;
-}
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
+    main {
+        flex: 1;
+    }
 
-/* ─── Typography ─── */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: var(--font-sans);
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--fg);
-    margin: 0;
-}
+    /* ─── Typography ─── */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--fg);
+        margin: 0;
+        text-wrap: balance;
+    }
 
-.display {
-    font-family: var(--font-serif);
-    font-size: clamp(3.5rem, 6vw, 5.5rem);
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    color: var(--fg);
-}
+    p {
+        text-wrap: pretty;
+    }
 
-/* ─── Section label ─── */
-.section-label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-warm);
-    margin-bottom: 1.5rem;
-}
+    /* ─── Links ─── */
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
 
-/* ─── Divider sections ─── */
-.section-divider {
-    border-top: 1px solid var(--rule);
-    padding-top: 3rem;
-    margin-top: 3rem;
-}
-
-@media (min-width: 768px) {
-    .section-divider {
-        padding-top: 4.5rem;
-        margin-top: 4.5rem;
+    /* ─── Horizontal rules ─── */
+    hr {
+        border: none;
+        border-top: 1px solid var(--rule);
+        margin: 0;
     }
 }
 
-/* ─── Links ─── */
-a {
-    color: inherit;
-    text-decoration: none;
-}
+@layer components {
+    /* ─── Skip to content ─── */
+    .skip-to-content {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .skip-to-content:focus {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: auto;
+        height: auto;
+        padding: 0.5rem 1rem;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+        background: var(--accent);
+        color: var(--bg);
+        font-size: 0.875rem;
+        font-weight: 600;
+        z-index: 9999;
+        text-decoration: none;
+        border-radius: 0 0 4px 0;
+    }
 
-/* Inline accent links with animated underline */
-a.text-accent {
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 3px;
-    transition: text-decoration-color 0.2s;
-}
+    /* ─── Type styles ─── */
+    .display {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(2.875rem, 6vw, 5.5rem);
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+    }
 
-a.text-accent:hover {
-    text-decoration-color: currentColor;
-}
+    .page-title {
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(2.5rem, 5vw, 3.25rem);
+        letter-spacing: -0.015em;
+        line-height: 1.1;
+    }
 
-/* ─── Horizontal rules ─── */
-hr {
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 0;
-}
+    .lead {
+        max-width: 44rem;
+        font-size: 1.0625rem;
+        line-height: 1.75;
+        color: var(--fg-muted);
+    }
 
-/* ─── Mono metadata ─── */
-.meta {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--fg-subtle);
-    letter-spacing: 0.01em;
-}
+    .section-label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.25rem;
+        padding-block: 0.25rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-warm);
+    }
 
-/* ─── Status pills ─── */
-.pill {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
-    border: 1px solid var(--rule);
-    color: var(--fg-subtle);
-    white-space: nowrap;
-}
-.pill--live {
-    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-    color: var(--accent);
-}
-.pill--warm {
-    border-color: color-mix(in srgb, var(--accent-warm) 35%, transparent);
-    color: var(--accent-warm);
+    .meta {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        color: var(--fg-subtle);
+    }
+
+    /* The one inline link style, shared with .prose. */
+    .link {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+        transition: text-decoration-color 0.15s;
+    }
+
+    .link:hover {
+        text-decoration-color: currentColor;
+    }
+
+    /* ─── Layout ─── */
+    .container-page {
+        width: 100%;
+        max-width: 64rem;
+        margin-inline: auto;
+        padding-inline: 1.5rem;
+    }
+
+    /* Label in the margin, content beside it. */
+    @media (min-width: 768px) {
+        .split {
+            display: grid;
+            grid-template-columns: 13rem minmax(0, 1fr);
+            column-gap: 2rem;
+        }
+        .split > * {
+            grid-column: 2;
+        }
+        .split > .section-label {
+            grid-column: 1;
+            grid-row: 1 / span 12;
+        }
+    }
+    @media (max-width: 767px) {
+        .split > .section-label {
+            margin-bottom: 1rem;
+        }
+    }
+
+    /* ─── Divider sections ─── */
+    .section-divider {
+        border-top: 1px solid var(--rule);
+        padding-top: 2.5rem;
+        margin-top: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .section-divider {
+            padding-top: 3.5rem;
+            margin-top: 3.5rem;
+        }
+    }
+
+    /* ─── Status pills ─── */
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        padding: 0.125rem 0.5rem;
+        border-radius: 9999px;
+        border: 1px solid var(--rule);
+        color: var(--fg-subtle);
+        white-space: nowrap;
+    }
+    .pill--live {
+        border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+        color: var(--accent);
+    }
+    .pill--warm {
+        border-color: color-mix(in srgb, var(--accent-warm) 35%, transparent);
+        color: var(--accent-warm);
+    }
+
+    /* ─── CV ─── */
+    .cv-section {
+        margin-top: 2.5rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .cv-entry + .cv-entry {
+        margin-top: 2rem;
+    }
+
+    .cv-role {
+        font-weight: 600;
+        line-height: 1.75rem;
+    }
+
+    .cv-list {
+        margin-top: 0.75rem;
+        color: var(--fg-muted);
+        font-size: 0.9375rem;
+        line-height: 1.7;
+    }
+
+    .cv-role + .cv-list,
+    .cv-list:first-child {
+        margin-top: 0;
+    }
+
+    .cv-list li {
+        position: relative;
+        padding-left: 1.125rem;
+    }
+
+    .cv-list li + li {
+        margin-top: 0.5rem;
+    }
+
+    .cv-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.75em;
+        width: 0.375rem;
+        height: 1px;
+        background: var(--fg-subtle);
+    }
+
+    /* ─── Nav links ─── */
+    .nav-link {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+        color: var(--fg-muted);
+        border-radius: 6px;
+        transition: color 0.15s, background-color 0.15s;
+    }
+
+    .nav-link:hover {
+        color: var(--fg);
+    }
+
+    .nav-link[aria-current="page"] {
+        color: var(--fg);
+        background-color: var(--bg-elev);
+    }
+
+    /* ─── Buttons ─── */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.125rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--fg);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        white-space: nowrap;
+        transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .btn:hover {
+        border-color: var(--fg-subtle);
+    }
+
+    .btn--primary {
+        color: var(--bg);
+        background: var(--fg);
+        border-color: var(--fg);
+    }
+
+    .btn--primary:hover {
+        background: color-mix(in srgb, var(--fg) 86%, var(--bg));
+    }
 }
 
 /* ─── Reduced motion ─── */
@@ -230,29 +376,33 @@ hr {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-    
-    .project-card:hover,
-    .btn-primary:active,
-    .btn-secondary:active,
-    .nav-link:active {
-        transform: none !important;
-    }
 }
 
+/* Unlayered on purpose: these override the typography plugin's utilities. */
 /* ─── Prose ─── */
 .prose {
     color: var(--fg);
     max-width: none;
 }
 
-.prose h1 {
-    font-family: var(--font-sans);
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    color: var(--fg);
-    margin-bottom: 1.5rem;
+/* Comfortable line length for text; figures keep the full width. */
+.prose > :where(p, ul, ol, blockquote):not(:has(> img)) {
+    max-width: 44rem;
 }
+
+.prose > .page-title {
+    font-size: clamp(2.5rem, 5vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--fg);
+}
+
+.prose img {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+}
+
 
 .prose h2 {
     font-family: var(--font-sans);
@@ -260,14 +410,10 @@ hr {
     font-weight: 600;
     color: var(--fg);
     letter-spacing: -0.01em;
-    margin-top: 3.5rem;
-    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
     padding-top: 2rem;
     border-top: 1px solid var(--rule);
-}
-
-.prose h2:first-of-type {
-    margin-top: 2.5rem;
 }
 
 .prose h3 {
@@ -286,13 +432,13 @@ hr {
 }
 
 .prose a {
-    color: var(--accent-warm);
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--accent-warm) 40%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .prose a:hover {
-    text-decoration-color: var(--accent-warm);
+    text-decoration-color: var(--accent);
 }
 
 .prose strong {
@@ -345,247 +491,3 @@ hr {
     padding-left: 1.25rem;
     color: var(--fg-muted);
 }
-
-/* ─── CV-specific ─── */
-.cv-section {
-    margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--rule);
-}
-
-.cv-section-label {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--fg-subtle);
-    margin-bottom: 1.25rem;
-}
-
-.cv-entry {
-    margin-top: 1.5rem;
-}
-
-.cv-entry + .cv-entry {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--rule);
-    border-style: dashed;
-}
-
-.cv-role {
-    font-weight: 600;
-    font-size: 0.9375rem;
-    color: var(--fg);
-    line-height: 1.4;
-}
-
-.cv-org {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--fg-subtle);
-    margin-top: 0.25rem;
-    line-height: 1.5;
-}
-
-.cv-list {
-    list-style: none;
-    padding: 0;
-    margin: 0.875rem 0 0 0;
-}
-
-.cv-list li {
-    color: var(--fg-muted);
-    font-size: 0.9375rem;
-    line-height: 1.75;
-    padding-left: 1.125rem;
-    position: relative;
-    margin-bottom: 0.625rem;
-}
-
-.cv-list li::before {
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: var(--fg-subtle);
-    font-size: 0.75rem;
-    top: 0.25rem;
-}
-
-.cv-skills p {
-    color: var(--fg-muted);
-    font-size: 0.9375rem;
-    line-height: 1.75;
-    margin-bottom: 0.75rem;
-}
-
-/* ─── CV Links ─── */
-.cv-link {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
-    transition:
-        text-decoration-color 0.15s,
-        color 0.15s;
-}
-
-.cv-link:hover {
-    text-decoration-color: var(--accent);
-    color: var(--accent);
-}
-
-/* ─── Nav links ─── */
-.nav-link {
-    position: relative;
-    padding: 0.375rem 0.75rem;
-    font-size: 0.875rem;
-    color: var(--fg-muted);
-    border-radius: 6px;
-    transition: color 0.15s, background-color 0.15s, transform 0.1s;
-    text-decoration: none;
-}
-
-.nav-link:hover {
-    color: var(--fg);
-    background-color: var(--bg-elev);
-}
-
-.nav-link:active {
-    transform: scale(0.97);
-}
-
-.nav-link--active {
-    color: var(--fg);
-    background-color: var(--bg-elev);
-}
-
-.nav-link--active::after {
-    content: "";
-    position: absolute;
-    bottom: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 14px;
-    height: 1.5px;
-    background: var(--accent-warm);
-    border-radius: 9999px;
-}
-
-/* ─── Project card ─── */
-.project-card {
-    position: relative;
-    --mouse-x: 50%;
-    --mouse-y: 50%;
-    transition: transform 0.2s ease;
-}
-
-.project-card:hover {
-    transform: translateY(-2px);
-}
-
-/* Mouse-tracking gradient glow */
-.project-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        400px circle at var(--mouse-x) var(--mouse-y),
-        color-mix(in srgb, var(--accent-warm) 8%, transparent),
-        transparent 50%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-}
-
-.project-card:hover::before {
-    opacity: 1;
-}
-
-/* Subtle border glow on hover */
-.project-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 0;
-    box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--accent-warm) 15%, transparent);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
-}
-
-.project-card:hover::after {
-    opacity: 1;
-}
-
-
-
-/* ─── CTA Buttons ─── */
-.btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.625rem 1.375rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--fg-muted);
-    background: var(--bg-elev);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    text-decoration: none;
-    transition: color 0.2s, border-color 0.2s, transform 0.15s;
-    white-space: nowrap;
-}
-
-.btn-primary:hover {
-    color: var(--fg);
-    border-color: color-mix(in srgb, var(--accent) 30%, var(--rule));
-}
-
-.btn-primary:hover svg {
-    transform: translateX(2px);
-}
-
-.btn-primary:active {
-    transform: scale(0.98);
-}
-
-.btn-primary svg {
-    transition: transform 0.2s;
-}
-
-.btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.625rem 1.375rem;
-    font-size: 0.875rem;
-    color: var(--fg-muted);
-    text-decoration: none;
-    border-radius: 8px;
-    background: transparent;
-    transition: color 0.2s, transform 0.15s;
-    white-space: nowrap;
-}
-
-.btn-secondary:hover {
-    color: var(--fg);
-}
-
-.btn-secondary:hover svg {
-    transform: translateX(2px);
-}
-
-.btn-secondary:active {
-    transform: scale(0.98);
-}
-
-.btn-secondary svg {
-    transition: transform 0.2s;
-}
-
-
-
-

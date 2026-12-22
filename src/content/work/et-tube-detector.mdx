@@ -6,7 +6,7 @@ period: "2019"
 status: "Prototype"
 stack: ["Mask R-CNN", "PyTorch", "Deep Learning"]
 order: 8
-featured: true
+featured: false
 ---
 ## What it was
 
@@ -20,9 +20,9 @@ The project used a Mask R-CNN style pipeline to localize the tube and produce im
 
 These figures show the technical side of the project: how the detection pipeline was framed and how the regions of interest were proposed before classification.
 
-![Model architecture diagram](/65.png)
+![Model architecture diagram](/et-tube-architecture.webp)
 
-![Region Proposal Network diagram](/90.png)
+![Region Proposal Network diagram](/et-tube-rpn.webp)
 
 ## X-ray outputs
 
@@ -30,15 +30,15 @@ These images show the kind of radiographs the prototype was meant to inspect, in
 
 **Clean ET tube detection with a confidence label.**
 
-![ET tube detection output](/96.png)
+![ET tube detection output](/et-tube-detection.webp)
 
 **Chest X-ray with highlighted regions of interest.**
 
-![Chest X-ray with ROI](/63.png)
+![Chest X-ray with ROI](/et-tube-roi.webp)
 
 **Grid of model outputs across multiple radiographs.**
 
-![Grid of model outputs](/83.png)
+![Grid of model outputs](/et-tube-grid.webp)
 
 ## What it taught me
 

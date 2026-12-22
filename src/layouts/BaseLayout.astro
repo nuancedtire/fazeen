@@ -7,7 +7,6 @@ import { Font } from "astro:assets";
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL } from "../consts";
 
 
-
 interface Props {
 	title?: string;
 	description?: string;
@@ -18,7 +17,7 @@ interface Props {
 const {
 	title,
 	description = SITE_DESCRIPTION,
-	ogImage,
+	ogImage = "/og.png",
 	canonicalURL = Astro.url.href,
 } = Astro.props;
 
@@ -75,13 +74,13 @@ const pageTitle = title
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
-		{ogImage && <meta property="og:image" content={new URL(ogImage, SITE_URL).toString()} />}
+		<meta property="og:image" content={new URL(ogImage, SITE_URL).toString()} />
 		<meta property="og:site_name" content={SITE_TITLE} />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={description} />
-		{ogImage && <meta name="twitter:image" content={new URL(ogImage, SITE_URL).toString()} />}
+		<meta name="twitter:image" content={new URL(ogImage, SITE_URL).toString()} />
 
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
@@ -111,25 +110,5 @@ const pageTitle = title
 			<slot />
 		</main>
 		<Footer />
-		</body>
+	</body>
 </html>
-
-<script>
-	// Simple mouse tracking for project cards
-	function initMouseTracking(): void {
-		const cards = document.querySelectorAll<HTMLElement>('.project-card');
-		cards.forEach(card => {
-			card.addEventListener('mousemove', (e: MouseEvent) => {
-				const rect = card.getBoundingClientRect();
-				card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-				card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-			});
-			card.addEventListener('mouseleave', () => {
-				card.style.setProperty('--mouse-x', '50%');
-				card.style.setProperty('--mouse-y', '50%');
-			});
-		});
-	}
-
-	document.addEventListener('astro:page-load', initMouseTracking);
-</script>

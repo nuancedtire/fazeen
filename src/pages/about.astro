@@ -8,43 +8,27 @@ export const prerender = true;
     title="About"
     description="Dr Fazeen Nasser is an emergency medicine clinician in East London who builds clinical AI products. Everything he's built started as a problem on shift."
 >
-    <div class="max-w-5xl mx-auto px-6 pt-12 pb-16 md:pt-20 md:pb-24">
-        <!-- Intro with photo placeholder -->
+    <div class="container-page pt-12 md:pt-20">
         <div
             class="flex flex-col sm:flex-row gap-10 sm:gap-14 items-start mb-14"
         >
-            <!-- Photo slot -->
-            <div class="relative shrink-0">
-                <!-- Blurred border effect -->
-                <div
-                    class="absolute -inset-2 rounded-xl"
-                    style="background: radial-gradient(ellipse at center, var(--accent-warm) 0%, transparent 70%); opacity: 0.15; filter: blur(16px);"
-                >
-                </div>
-                <!-- Image container -->
-                <div
-                    class="relative rounded-xl overflow-hidden border border-rule"
-                    style="box-shadow: 0 8px 32px rgba(0,0,0,0.4);"
-                >
-                    <img
-                        src="/profile.webp"
-                        alt="Dr Fazeen Nasser"
-                        class="w-44 h-52 sm:w-52 sm:h-60 object-cover"
-                    />
-                </div>
-            </div>
+            <img
+                src="/profile.webp"
+                alt="Dr Fazeen Nasser"
+                width="416"
+                height="480"
+                class="w-44 h-52 sm:w-52 sm:h-60 shrink-0 object-cover rounded-xl"
+            />
 
-            <!-- Intro text -->
             <div class="pt-1">
-                <p class="section-label mb-3">Dr Fazeen Nasser</p>
-                <h1 class="text-[2rem] font-semibold tracking-tight text-fg leading-tight mb-5">
+                <h1 class="page-title mb-4">
                     About
                 </h1>
-                <p class="text-[1.0625rem] text-fg-muted leading-[1.8]">
+                <p class="lead">
                     Emergency medicine clinician in East London. I also build
                     clinical AI products.
                 </p>
-                <p class="text-[1.0625rem] text-fg-muted leading-[1.8] mt-4">
+                <p class="lead mt-4">
                     The two things are connected — everything I&apos;ve built started
                     as a problem I saw on shift.
                 </p>
@@ -109,7 +93,7 @@ export const prerender = true;
                 I'm a founding engineer at two sister ventures, <strong
                     ><a href="/work/peerr">Peerr.io</a></strong
                 > and
-                <strong><a href="/work/aiigent">Aiigent.io</a></strong>, working
+                <strong><a href="/work/peerr">Aiigent.io</a></strong>, working
                 on secure, AI-powered tooling for clinical networking and
                 workflow optimisations. On the side I build smaller things I
                 need — an AI guidelines retrieval platform for the ED (<strong
@@ -136,8 +120,6 @@ export const prerender = true;
             </p>
 
             <p>That's the thread.</p>
-
-            <hr />
 
             <p>
                 Available for collaborations in clinical AI deployment, digital

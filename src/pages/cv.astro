@@ -1,4 +1,5 @@
 ---
+import Arrow from "../components/Arrow.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 export const prerender = true;
@@ -8,65 +9,51 @@ export const prerender = true;
     title="CV"
     description="CV of Dr Fazeen Nasser — ST3+ Emergency Medicine clinician at Barts Health NHS Trust, founding engineer of Peerr.io and Aiigent.io, and clinical AI builder."
 >
-    <div class="max-w-5xl mx-auto px-6 pt-12 pb-16 md:pt-20 md:pb-24">
+    <div class="container-page pt-12 md:pt-20">
         <!-- Header -->
         <div class="mb-12">
             <div class="flex items-start justify-between gap-6 flex-wrap">
                 <div>
-                    <p class="section-label mb-2">Curriculum Vitae</p>
                     <h1
-                        class="text-[2rem] font-semibold tracking-tight text-fg mb-2"
+                        class="page-title mb-3"
                     >
                         Dr Fazeen Nasser
                     </h1>
-                    <p class="text-[1.0625rem] text-fg-muted">
+                    <p class="lead">
                         Emergency Medicine Clinician · Clinical AI & Healthcare
                         Technology
                     </p>
-                    <p class="meta text-fg-subtle mt-2">
+                    <p class="meta mt-2">
                         GMC 7741002 · London, E11 · <a
                             href="mailto:me@fazeen.dev"
-                            class="cv-link">me@fazeen.dev</a
+                            class="link">me@fazeen.dev</a
                         >
                     </p>
-                    <p class="meta text-fg-subtle mt-1">
+                    <p class="meta mt-1">
                         <a
                             href="https://linkedin.com/in/fazeen-nasser"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">linkedin.com/in/fazeen-nasser</a
+                            class="link">linkedin.com/in/fazeen-nasser</a
                         > · <a
                             href="https://github.com/nuancedtire"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">github.com/nuancedtire</a
+                            class="link">github.com/nuancedtire</a
                         > · <a
                             href="https://fazeen.dev"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">fazeen.dev</a
+                            class="link">fazeen.dev</a
                         >
                     </p>
                 </div>
                 <a
                     href="/cv.pdf"
                     target="_blank"
-                    class="inline-flex items-center gap-2 px-4 py-2 text-sm text-fg-muted border border-rule rounded-md hover:text-fg hover:border-fg-subtle transition-colors shrink-0"
+                    class="btn"
                 >
-                    <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 13 13"
-                        fill="none"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M6.5 1v7M3.5 5.5l3 3 3-3M1.5 10.5h10"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                    </svg>
+                    <Arrow direction="down" />
                     Download PDF
                 </a>
             </div>
@@ -74,11 +61,10 @@ export const prerender = true;
 
         <!-- Professional Profile -->
         <section
-            class="cv-section"
-            style="border-top: none; margin-top: 0; padding-top: 0;"
+            class="cv-section split"
         >
-            <h2 class="cv-section-label">Professional Profile</h2>
-            <p class="text-[0.9375rem] text-fg-muted leading-[1.8]">
+            <h2 class="section-label">Professional Profile</h2>
+            <p class="text-[0.9375rem] text-fg-muted leading-[1.7]">
                 ST3+ Trust-grade Emergency Medicine clinician at Barts Health
                 NHS Trust with an unusual parallel skillset in clinical AI and
                 healthcare product delivery. Alongside full-time NHS practice,
@@ -87,17 +73,17 @@ export const prerender = true;
                     href="https://aide.fazeen.dev"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="cv-link">aide.fazeen.dev</a
+                    class="link">aide.fazeen.dev</a
                 >), serves as Founding Engineer at the clinical AI ventures <a
                     href="https://peerr.io"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="cv-link">Peerr.io</a
+                    class="link">Peerr.io</a
                 > and <a
                     href="https://aiigent.io"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="cv-link">Aiigent.io</a
+                    class="link">Aiigent.io</a
                 >, and previously scaled a medical education platform to
                 500,000+ users. Active QI co-lead and teacher of medical
                 students and FY2 doctors. Particular interest in the <strong
@@ -109,13 +95,13 @@ export const prerender = true;
         </section>
 
         <!-- Current Clinical Post -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">Current Clinical Post</h2>
-            <div class="cv-entry" style="margin-top: 0;">
+        <section class="cv-section split">
+            <h2 class="section-label">Current Clinical Post</h2>
+            <div class="cv-entry">
                 <p class="cv-role">
                     Emergency Medicine Clinician (ST3+ Trust Grade)
                 </p>
-                <p class="cv-org">
+                <p class="meta">
                     Whipps Cross Hospital, Barts Health NHS Trust · Dec 2023 –
                     present
                 </p>
@@ -140,16 +126,16 @@ export const prerender = true;
         </section>
 
         <!-- QI & Clinical Governance -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">
+        <section class="cv-section split">
+            <h2 class="section-label">
                 Quality Improvement & Clinical Governance
             </h2>
-            <div class="cv-entry" style="margin-top: 0;">
+            <div class="cv-entry">
                 <p class="cv-role">
                     QIP Co-Lead — Mental Health Pathway Compliance in the
                     Emergency Department
                 </p>
-                <p class="cv-org">Whipps Cross A&E · 2024 – present</p>
+                <p class="meta">Whipps Cross A&E · 2024 – present</p>
                 <ul class="cv-list">
                     <li>
                         Co-leading an ongoing quality improvement project with a
@@ -172,7 +158,7 @@ export const prerender = true;
                             href="https://qip.fazeen.dev"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">qip.fazeen.dev</a
+                            class="link">qip.fazeen.dev</a
                         >) for documentation and dissemination; currently in
                         data-collection phase, with departmental presentation
                         and re-audit cycle planned on completion.
@@ -182,9 +168,9 @@ export const prerender = true;
         </section>
 
         <!-- Teaching -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">Teaching</h2>
-            <div class="cv-entry" style="margin-top: 0;">
+        <section class="cv-section split">
+            <h2 class="section-label">Teaching</h2>
+            <div class="cv-entry">
                 <ul class="cv-list">
                     <li>
                         <strong class="text-fg">Medical Students</strong> — regular
@@ -204,11 +190,11 @@ export const prerender = true;
         </section>
 
         <!-- Previous Clinical Experience -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">Previous Clinical Experience</h2>
-            <div class="cv-entry" style="margin-top: 0;">
+        <section class="cv-section split">
+            <h2 class="section-label">Previous Clinical Experience</h2>
+            <div class="cv-entry">
                 <p class="cv-role">Family Physician</p>
-                <p class="cv-org">
+                <p class="meta">
                     City Dental Clinic & Diagnostic Centre, Kerala, India · Jul
                     2022 – Apr 2023
                 </p>
@@ -223,7 +209,7 @@ export const prerender = true;
             </div>
             <div class="cv-entry">
                 <p class="cv-role">Medical Doctor (Internship)</p>
-                <p class="cv-org">
+                <p class="meta">
                     Kasturba Medical College, Manipal, India · Mar 2018 – Sep
                     2019
                 </p>
@@ -239,12 +225,12 @@ export const prerender = true;
         </section>
 
         <!-- Clinical AI & Healthcare Technology -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">
+        <section class="cv-section split">
+            <h2 class="section-label">
                 Clinical AI & Healthcare Technology
             </h2>
             <p
-                class="text-[0.8125rem] text-fg-subtle italic mb-5 leading-relaxed"
+                class="text-[0.9375rem] text-fg-muted leading-[1.7] mb-6"
             >
                 A portfolio bridging frontline clinical practice with
                 independent delivery of production AI and digital-health
@@ -252,17 +238,17 @@ export const prerender = true;
                 the applicant.
             </p>
 
-            <div class="cv-entry" style="margin-top: 0;">
+            <div class="cv-entry">
                 <p class="cv-role">
                     Aide — AI-Assisted Clinical Guideline Retrieval Platform for
                     EDs
                 </p>
-                <p class="cv-org">
+                <p class="meta">
                     Independent project · <a
                         href="https://aide.fazeen.dev"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="cv-link">aide.fazeen.dev</a
+                        class="link">aide.fazeen.dev</a
                     > · 2025 – present
                 </p>
                 <ul class="cv-list">
@@ -294,7 +280,7 @@ export const prerender = true;
 
             <div class="cv-entry">
                 <p class="cv-role">Founding Engineer — Peerr.io / Aiigent.io</p>
-                <p class="cv-org">
+                <p class="meta">
                     AI-powered clinical networking & workflow tooling · 2023 –
                     present
                 </p>
@@ -315,12 +301,12 @@ export const prerender = true;
                             href="https://compass.aiigent.io"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">compass.aiigent.io</a
+                            class="link">compass.aiigent.io</a
                         >) and <strong class="text-fg">NEA</strong> (<a
                             href="https://nea.aiigent.io"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">nea.aiigent.io</a
+                            class="link">nea.aiigent.io</a
                         >).
                     </li>
                     <li>
@@ -333,7 +319,7 @@ export const prerender = true;
 
             <div class="cv-entry">
                 <p class="cv-role">Consultant, Medical Operations & Product</p>
-                <p class="cv-org">
+                <p class="meta">
                     DailyRounds / Marrow, Bengaluru, India · Dec 2019 – Jun 2022
                 </p>
                 <ul class="cv-list">
@@ -356,7 +342,7 @@ export const prerender = true;
 
             <div class="cv-entry">
                 <p class="cv-role">Independent Healthcare AI Portfolio</p>
-                <p class="cv-org">Sole developer · 2018 – present</p>
+                <p class="meta">Sole developer · 2018 – present</p>
                 <ul class="cv-list">
                     <li>
                         <strong class="text-fg">NeurallyMed</strong> (2022–23) — AI-powered
@@ -367,7 +353,7 @@ export const prerender = true;
                             href="https://leanifi.fazeen.dev"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">leanifi.fazeen.dev</a
+                            class="link">leanifi.fazeen.dev</a
                         >) — AI-powered fitness and nutrition assistant.
                     </li>
                     <li>
@@ -384,11 +370,11 @@ export const prerender = true;
         </section>
 
         <!-- Qualifications -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">
+        <section class="cv-section split">
+            <h2 class="section-label">
                 Qualifications, Certifications & Skills
             </h2>
-            <div class="cv-skills" style="margin-top: 0;">
+            <div class="space-y-3 text-[0.9375rem] text-fg-muted leading-[1.7]">
                 <p>
                     <strong class="text-fg">Medical:</strong> MBBS, Kasturba Medical
                     College, Manipal (2019). GMC: 7741002, Full Registration with
@@ -410,11 +396,11 @@ export const prerender = true;
         </section>
 
         <!-- Achievements -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">
+        <section class="cv-section split">
+            <h2 class="section-label">
                 Selected Achievements & Publications
             </h2>
-            <div class="cv-entry" style="margin-top: 0;">
+            <div class="cv-entry">
                 <ul class="cv-list">
                     <li>
                         <strong class="text-fg"
