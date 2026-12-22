@@ -1,86 +1,84 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Arrow from "../components/Arrow.astro";
+import FeatureStack from "../components/FeatureStack.astro";
+import HeroTrace from "../components/HeroTrace.astro";
+import NowText from "../components/NowText.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { getCollection } from "astro:content";
+import { getEntry } from "astro:content";
 
 export const prerender = true;
 
-const allWork = await getCollection("work");
-const featuredWork = allWork
-    .filter((e) => e.data.featured)
-    .sort((a, b) => a.data.order - b.data.order);
+const work = async (id: string) => (await getEntry("work", id))!;
+
+const features = [
+	{
+		entry: await work("take-a-breath"),
+		clip: "take-a-breath",
+		action: "Play the game",
+		text: "A cosy 3D game about running Resus overnight. Examine breathless patients, read the gas, then choose what they breathe.",
+	},
+	{
+		entry: await work("easyg"),
+		clip: "easyg",
+		action: "Open EasyG",
+		text: "ECG teaching that starts from the heart, not the pattern. Play any of 49 conditions and watch the muscle make each wave.",
+	},
+	{
+		entry: await work("chairside"),
+		clip: "chairside",
+		action: "Visit Chairside",
+		text: "Overseas dentists rehearse their UK practical exam out loud, with a patient who answers back. A separate examiner then marks the conversation.",
+	},
+	{
+		entry: await work("synapse"),
+		text: "An iPhone app for the MRCEM Primary exam. It sets a fixed amount of work each day, so you can open it after a shift and just start.",
+		screens: [
+			{ src: "/synapse/today.webp", title: "Today", text: "", alt: "Synapse Today page with a daily mix and a start button" },
+			{ src: "/synapse/library.webp", title: "Library", text: "", alt: "Synapse notes library with illustrated subject cards" },
+			{ src: "/synapse/search.webp", title: "Search", text: "", alt: "Synapse search page with browse categories" },
+		],
+	},
+];
+
+const earlier = [await work("aide"), await work("neurallymed"), await work("dailyrounds")];
 ---
 
 <BaseLayout>
-    <div class="container-page">
-        <section class="pt-14 md:pt-24">
-            <p class="meta mb-4">Dr Fazeen Nasser</p>
+	<div class="container-page">
+		<section class="pt-12 md:pt-20">
+			<HeroTrace />
 
-            <h1 class="display mb-6 max-w-4xl">
-                I see patients in A&E and build the tools we wish we had.
-            </h1>
+			<div class="mt-8 md:mt-10 md:ml-auto md:w-[62%]">
+				<p class="lead">
+					I'm Fazeen Nasser, an emergency medicine doctor in London. I design and
+					build clinical software myself, starting from problems I see on shift.
+				</p>
+				<div class="mt-6 flex flex-wrap gap-3">
+					<a href="#work" class="btn btn--primary">See the work <Arrow direction="down" /></a>
+					<a href="/contact" class="btn">Get in touch</a>
+				</div>
+			</div>
+		</section>
 
-            <p class="lead mb-5">
-                Emergency medicine clinician at Whipps Cross Hospital in London.
-                Also a founding engineer of clinical AI products — focused on
-                the implementation work that determines whether healthcare AI
-                actually helps anyone.
-            </p>
+		<section id="work" class="mt-24 md:mt-32">
+			<h2 class="page-title mb-8 md:mb-12">Recent work</h2>
+			<FeatureStack items={features} />
+		</section>
 
-            <p class="meta mb-8">
-                London, UK · GMC 7741002 · Available for selected collaborations
-            </p>
+		<section class="mt-28 md:mt-40" data-lit>
+			<h2 class="page-title mb-8 text-accent">Now</h2>
+			<NowText />
+		</section>
 
-            <div class="flex flex-wrap gap-3">
-                <a href="/work" class="btn btn--primary">
-                    See recent work <Arrow />
-                </a>
-                <a href="/about" class="btn">About me</a>
-            </div>
-        </section>
-
-        <section class="section-divider split">
-            <h2 class="section-label">Currently</h2>
-
-            <div class="space-y-4">
-                <p class="lead">
-                    Applying for the NHS England London <strong
-                        class="text-fg font-medium"
-                        >InnovateMD 2026 Fellowship</strong
-                    > (Digital & AI stream) to deploy and evaluate <a
-                        href="/work/aide"
-                        class="link">Aide</a
-                    >, a clinical guideline retrieval platform I built for
-                    Emergency Departments.
-                </p>
-                <p class="lead">
-                    Founding engineer on <a href="/work/peerr" class="link"
-                        >Peerr.io and Aiigent.io</a
-                    >, building AI-powered networking and workflow tools for
-                    clinicians.
-                </p>
-                <p class="lead">
-                    Co-leading a departmental quality improvement project at
-                    Whipps Cross A&E on mental health pathway compliance.
-                </p>
-            </div>
-        </section>
-
-        <section class="section-divider">
-            <div class="flex items-baseline justify-between mb-4">
-                <h2 class="section-label">Selected work</h2>
-                <a
-                    href="/work"
-                    class="meta hover:text-fg transition-colors inline-flex items-center gap-1.5"
-                >
-                    All projects <Arrow />
-                </a>
-            </div>
-
-            <div class="border-b border-rule">
-                {featuredWork.map((entry) => <ProjectCard {entry} />)}
-            </div>
-        </section>
-    </div>
+		<section class="mt-28 md:mt-40">
+			<div class="flex items-baseline justify-between gap-4 mb-6">
+				<h2 class="page-title">Before that</h2>
+				<a href="/work" class="link inline-flex items-center gap-1.5 whitespace-nowrap">All projects <Arrow /></a>
+			</div>
+			<div class="border-b border-rule">
+				{earlier.map((entry) => <ProjectCard {entry} />)}
+			</div>
+		</section>
+	</div>
 </BaseLayout>

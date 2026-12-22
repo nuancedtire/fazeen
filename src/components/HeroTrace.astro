@@ -1,0 +1,213 @@
+---
+/**
+ * The hero headline with a live monitor trace beneath it. The trace starts as a
+ * heartbeat and turns into a square wave: patients on one side, software on the
+ * other. Pointing at either phrase switches the whole trace; pressing it adds a beat.
+ */
+---
+
+<hero-trace class="block">
+	<h1 class="display">
+		I <button type="button" data-mode="0">see patients</button> in A&amp;E and
+		<button type="button" data-mode="1">build the tools</button> we wish we had.
+	</h1>
+	<canvas aria-hidden="true"></canvas>
+</hero-trace>
+
+<script>
+		const SPEED = 170; // px per second
+	const GAP = 46; // blank space ahead of the sweep, like a bedside monitor
+
+	const bump = (x: number, at: number, width: number, height: number) =>
+		height * Math.exp(-(((x - at) / width) ** 2));
+
+	/** One beat of lead II, x in 0–1. */
+	const ecg = (x: number) =>
+		bump(x, 0.2, 0.035, 0.13) -
+		bump(x, 0.345, 0.011, 0.12) +
+		bump(x, 0.375, 0.013, 1) -
+		bump(x, 0.405, 0.012, 0.26) +
+		bump(x, 0.63, 0.06, 0.24);
+
+	/** The same beat as logic levels. */
+	const BITS = [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0];
+	const square = (x: number) => (BITS[Math.floor(x * BITS.length) % BITS.length] ? 0.62 : 0);
+
+	class HeroTrace extends HTMLElement {
+		private canvas!: HTMLCanvasElement;
+		private samples = new Float32Array(0);
+		private head = 0;
+		private phase = 0;
+		private last = 0;
+		private raf = 0;
+		private mode: number | null = null;
+		private blend = 0;
+		private width = 0;
+		private beat = 230; // px
+		private height = 0;
+		private still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		private observers: { disconnect(): void }[] = [];
+
+		connectedCallback() {
+			this.canvas = this.querySelector("canvas")!;
+			this.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach((b) => {
+				const on = () => this.setMode(Number(b.dataset.mode));
+				const off = () => this.setMode(null);
+				b.addEventListener("pointerenter", on);
+				b.addEventListener("pointerleave", off);
+				b.addEventListener("focus", on);
+				b.addEventListener("blur", off);
+				b.addEventListener("click", () => {
+					on();
+					this.phase = 0.3; // jump to the next beat
+				});
+			});
+
+			const resize = new ResizeObserver(() => this.resize());
+			resize.observe(this.canvas);
+			const view = new IntersectionObserver(([e]) => {
+				cancelAnimationFrame(this.raf);
+				this.last = 0;
+				if (e.isIntersecting && !this.still) this.raf = requestAnimationFrame(this.frame);
+			});
+			view.observe(this.canvas);
+			const theme = new MutationObserver(() => this.draw());
+			theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+			this.observers = [resize, view, theme];
+		}
+
+		disconnectedCallback() {
+			cancelAnimationFrame(this.raf);
+			this.observers.forEach((o) => o.disconnect());
+		}
+
+		private setMode(mode: number | null) {
+			this.mode = mode;
+			this.toggleAttribute("data-active", mode !== null);
+			if (this.still) {
+				this.fill();
+				this.draw();
+			}
+		}
+
+		/** Trace height at a screen position: heartbeat on the left, square wave on the right. */
+		private level(x: number, phase: number) {
+			const mix = this.mode ?? (x / this.width > 0.5 ? 1 : 0);
+			this.blend = this.still || x === 0 ? mix : this.blend + (mix - this.blend) * 0.06;
+			return this.blend < 0.5 ? ecg(phase) : square(phase);
+		}
+
+		private fill() {
+			for (let x = 0; x < this.samples.length; x++)
+				this.samples[x] = this.level(x, (x / this.beat) % 1);
+		}
+
+		private resize() {
+			const { clientWidth: w, clientHeight: h } = this.canvas;
+			if (!w || (w === this.width && h === this.height)) return;
+			const ratio = Math.min(devicePixelRatio, 2);
+			this.width = w;
+			this.height = h;
+			this.beat = w < 600 ? 150 : 230;
+			this.canvas.width = w * ratio;
+			this.canvas.height = h * ratio;
+			this.canvas.getContext("2d")!.setTransform(ratio, 0, 0, ratio, 0, 0);
+			this.samples = new Float32Array(Math.ceil(w));
+			this.fill();
+			this.head = this.still ? -1 : w * 0.72;
+			this.phase = (this.head / this.beat) % 1;
+			this.draw();
+		}
+
+		private frame = (now: number) => {
+			const dt = this.last ? Math.min(now - this.last, 50) / 1000 : 0;
+			this.last = now;
+			let from = Math.floor(this.head);
+			this.head += SPEED * dt;
+			for (; from < Math.floor(this.head); from++) {
+				this.phase = (this.phase + 1 / this.beat) % 1;
+				const x = from % this.samples.length;
+				this.samples[x] = this.level(x, this.phase);
+			}
+			this.head %= this.samples.length || 1;
+			this.draw();
+			this.raf = requestAnimationFrame(this.frame);
+		};
+
+		private draw() {
+			const c = this.canvas.getContext("2d")!;
+			const { width: w, height: h, head } = this;
+			const styles = getComputedStyle(this);
+			const y = (x: number) => h * 0.78 - this.samples[x] * h * 0.7;
+			c.clearRect(0, 0, w, h);
+			c.lineWidth = 2;
+			c.lineJoin = "round";
+			c.strokeStyle = styles.getPropertyValue("--accent");
+			c.beginPath();
+			let pen = false;
+			for (let x = 0; x < this.samples.length; x++) {
+				const ahead = head < 0 ? GAP : (x - head + w) % w;
+				if (ahead < GAP) {
+					pen = false;
+					continue;
+				}
+				if (pen) c.lineTo(x, y(x));
+				else c.moveTo(x, y(x));
+				pen = true;
+			}
+			c.stroke();
+			if (head >= 0) {
+				const x = Math.max(0, Math.floor(head) - 1);
+				c.fillStyle = styles.getPropertyValue("--accent");
+				c.beginPath();
+				c.arc(x, y(x), 4.5, 0, Math.PI * 2);
+				c.fill();
+			}
+		}
+	}
+
+	if (!customElements.get("hero-trace")) customElements.define("hero-trace", HeroTrace);
+</script>
+
+<style>
+	h1 {
+		max-width: 13em;
+		transition: color 0.35s;
+	}
+
+	button {
+		display: inline;
+		padding: 0;
+		font: inherit;
+		letter-spacing: inherit;
+		color: var(--fg);
+		cursor: pointer;
+		text-decoration: underline;
+		text-decoration-thickness: 0.035em;
+		text-underline-offset: 0.12em;
+		text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+		transition:
+			color 0.35s,
+			text-decoration-color 0.35s;
+	}
+
+	[data-active] h1 {
+		color: color-mix(in srgb, var(--fg) 38%, var(--bg));
+	}
+
+	[data-active] button {
+		color: inherit;
+	}
+
+	[data-active] button:is(:hover, :focus-visible) {
+		color: var(--accent);
+		text-decoration-color: currentColor;
+	}
+
+	canvas {
+		display: block;
+		width: 100%;
+		height: clamp(4.5rem, 9vw, 7rem);
+		margin-top: 1.5rem;
+	}
+</style>

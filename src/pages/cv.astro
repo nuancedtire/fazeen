@@ -51,7 +51,7 @@ export const prerender = true;
                 <a
                     href="/cv.pdf"
                     target="_blank"
-                    class="btn"
+                    class="btn no-print"
                 >
                     <Arrow direction="down" />
                     Download PDF
@@ -267,14 +267,6 @@ export const prerender = true;
                         audit trail. Administrator-driven content updates
                         without IT involvement.
                     </li>
-                    <li>
-                        Reviewed by proposed fellowship supervisor; undergoing
-                        enhancement ahead of the proposed <strong
-                            class="text-fg"
-                            >InnovateMD 2026 NHS deployment, clinical safety
-                            case and mixed-methods evaluation</strong
-                        >.
-                    </li>
                 </ul>
             </div>
 
@@ -418,3 +410,44 @@ export const prerender = true;
         </section>
     </div>
 </BaseLayout>
+
+<style is:global>
+	@media print {
+		@page {
+			size: A4;
+			margin: 12mm 14mm;
+		}
+		body > header,
+		body > footer,
+		.no-print {
+			display: none !important;
+		}
+		html {
+			font-size: 10px;
+			background: #fff;
+			print-color-adjust: exact;
+		}
+		body {
+			display: block;
+		}
+		.container-page {
+			max-width: none;
+			padding: 0;
+		}
+		.cv-section {
+			margin-top: 1rem;
+			padding-top: 1rem;
+		}
+		.cv-entry,
+		.cv-list li {
+			break-inside: avoid;
+		}
+		.cv-entry + .cv-entry {
+			margin-top: 1rem;
+		}
+		.cv-role,
+		.section-label {
+			break-after: avoid;
+		}
+	}
+</style>

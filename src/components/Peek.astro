@@ -1,0 +1,66 @@
+---
+/** An inline link with a thumbnail that opens into a larger preview on hover or focus. */
+interface Props {
+	href: string;
+	src: string;
+}
+
+const { href, src } = Astro.props;
+---
+
+<a href={href} class="peek"><span class="text"><slot /></span>&nbsp;<span class="thumb" aria-hidden="true"><img src={src} alt="" width="1200" height="750" loading="lazy" /></span></a>
+
+<style>
+	.peek {
+		position: relative;
+		white-space: nowrap;
+	}
+
+	.text {
+		text-decoration: underline;
+		text-decoration-thickness: 0.05em;
+		text-underline-offset: 0.14em;
+		text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+		transition: text-decoration-color 0.2s;
+	}
+
+	.peek:hover .text {
+		text-decoration-color: currentColor;
+	}
+
+	.thumb {
+		position: relative;
+		display: inline-block;
+		width: 1.15em;
+		height: 0.72em;
+	}
+
+	img {
+		position: absolute;
+		z-index: 5;
+		bottom: 0;
+		left: 50%;
+		width: 100%;
+		max-width: none;
+		border-radius: 0.12em;
+		translate: -50% 0;
+		transition:
+			width 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+			bottom 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+			box-shadow 0.5s;
+	}
+
+	@media (hover: hover) {
+		.peek:is(:hover, :focus-visible) img {
+			bottom: 1em;
+			width: min(20rem, 60vw);
+			box-shadow: 0 1.25rem 2.5rem -0.75rem rgb(0 0 0 / 0.45);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		img {
+			transition: none;
+		}
+	}
+</style>

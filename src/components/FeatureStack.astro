@@ -1,0 +1,201 @@
+---
+/** Large project cards that stack over each other as you scroll. */
+import type { CollectionEntry } from "astro:content";
+import Arrow from "./Arrow.astro";
+import Clip from "./Clip.astro";
+import PhoneShowcase from "./PhoneShowcase.astro";
+
+interface Props {
+	items: {
+		entry: CollectionEntry<"work">;
+		text: string;
+		action?: string;
+		clip?: string;
+		screens?: { src: string; alt: string; title: string; text: string }[];
+	}[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="stack">
+	{
+		items.map(({ entry, text, action, clip, screens }) => (
+			<li>
+				<article class="card">
+					{clip && <Clip name={clip} label={`Film of ${entry.data.title} being used`} />}
+					{screens && (
+						<div class="stage">
+							<PhoneShowcase label={`${entry.data.title} app screens`} screens={screens} compact />
+						</div>
+					)}
+					<div class="words">
+						<h3>
+							<a href={`/work/${entry.id}`} transition:name={`project-title-${entry.id}`}>
+								{entry.data.title}
+							</a>
+						</h3>
+						<p>{text}</p>
+						<div class="actions">
+							{entry.data.links?.live && (
+								<a href={entry.data.links.live} target="_blank" rel="noopener noreferrer" class="action">
+									{action}
+									<Arrow direction="out" />
+								</a>
+							)}
+							<a href={`/work/${entry.id}`} class="action action--quiet">
+								{entry.data.links?.live ? "How it works" : "See the work in progress"}
+								<Arrow />
+							</a>
+						</div>
+					</div>
+				</article>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.stack {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.card {
+		display: grid;
+		gap: 1.25rem;
+		padding: 0.75rem;
+		border-radius: 18px;
+		background: var(--bg-elev);
+	}
+
+	.words {
+		display: flex;
+		flex-direction: column;
+		padding: 0 0.5rem 0.5rem;
+	}
+
+	h3 {
+		font-family: var(--font-serif);
+		font-weight: 400;
+		font-size: 2rem;
+		line-height: 1.1;
+	}
+
+	h3 a:hover {
+		color: var(--accent);
+	}
+
+	.words p {
+		margin-top: 0.75rem;
+		line-height: 1.65;
+		color: var(--fg-muted);
+	}
+
+	.actions {
+		display: grid;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+	}
+
+	.action {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.7rem 1rem;
+		font-size: 0.9375rem;
+		font-weight: 500;
+		border-radius: 999px;
+		color: var(--bg);
+		background: var(--fg);
+		transition: background-color 0.2s;
+	}
+
+	.action:hover {
+		background: var(--accent);
+	}
+
+	.action--quiet {
+		color: var(--fg);
+		background: color-mix(in srgb, var(--fg) 7%, transparent);
+	}
+
+	.action--quiet:hover {
+		background: color-mix(in srgb, var(--fg) 13%, transparent);
+	}
+
+	.action :global(svg) {
+		transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
+	.action:hover :global(svg) {
+		transform: translateX(3px);
+	}
+
+	/* The phone runs off the bottom of its stage. */
+	.stage {
+		overflow: hidden;
+		aspect-ratio: 8 / 5;
+		border-radius: 10px;
+		background: linear-gradient(160deg, #dfe6cf, #cfe0dc 55%, #ddd3ea);
+	}
+
+	@media (min-width: 820px) {
+		.card {
+			grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+
+		.words {
+			padding: 0.75rem 0.75rem 0 0;
+		}
+
+		.actions {
+			margin-top: auto;
+			padding-top: 1.5rem;
+		}
+	}
+
+	/* Stack only where a whole card fits on screen. */
+	@media (min-width: 820px) and (min-height: 620px) {
+		.stack {
+			gap: 5rem;
+		}
+
+		li {
+			position: sticky;
+			top: 5.5rem;
+		}
+
+		@supports (animation-timeline: view()) {
+			@media (prefers-reduced-motion: no-preference) {
+				.stack {
+					timeline-scope: --c1, --c2, --c3, --c4;
+				}
+				li:nth-child(1) { view-timeline: --c1; }
+				li:nth-child(2) { view-timeline: --c2; }
+				li:nth-child(3) { view-timeline: --c3; }
+				li:nth-child(4) { view-timeline: --c4; }
+				li:nth-child(1) .card { animation-timeline: --c2; }
+				li:nth-child(2) .card { animation-timeline: --c3; }
+				li:nth-child(3) .card { animation-timeline: --c4; }
+				li:not(:last-child) .card {
+					transform-origin: 50% 0;
+					animation-name: tuck;
+					animation-duration: auto;
+					animation-timing-function: linear;
+					animation-fill-mode: both;
+					animation-range: entry 30% cover 58%;
+				}
+			}
+		}
+	}
+
+	@keyframes tuck {
+		to {
+			transform: scale(0.94);
+			filter: brightness(0.9);
+		}
+	}
+</style>
