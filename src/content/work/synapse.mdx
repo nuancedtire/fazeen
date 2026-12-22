@@ -8,11 +8,22 @@ stack: ["Swift", "SwiftUI", "iOS", "iPadOS"]
 order: 4
 featured: true
 ---
+import PhoneShowcase from "../../components/PhoneShowcase.astro";
+
 ## What it is
 
 Synapse is a native SwiftUI study app for MRCEM Primary, the first exam in UK emergency medicine training. It brings a daily study set, practice, revision notes and progress into one place, and works offline.
 
-![Three Synapse screens on iPhone: the Today page with a daily mix, the notes library by subject, and search by category](/synapse.webp)
+<PhoneShowcase
+  label="Synapse app screens"
+  screens={[
+    { src: "/synapse/today.webp", title: "Today", text: "A fixed set for the day, with one button to start.", alt: "Synapse Today page with a daily mix, a start button and today's progress" },
+    { src: "/synapse/library.webp", title: "Library", text: "Revision notes, organised by subject.", alt: "Synapse notes library with illustrated subject cards" },
+    { src: "/synapse/subject.webp", title: "Subject", text: "Every topic has its own engraved illustration.", alt: "Synapse Anatomy page listing topics with illustrations" },
+    { src: "/synapse/subject-dark.webp", title: "Dark mode", text: "The same page, for night shifts.", alt: "Synapse Anatomy page in dark mode" },
+    { src: "/synapse/search.webp", title: "Search", text: "Topics, notes and questions in one place.", alt: "Synapse search page with browse categories" },
+  ]}
+/>
 
 ## How it works
 
