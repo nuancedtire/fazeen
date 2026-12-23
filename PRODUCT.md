@@ -27,7 +27,7 @@ Visitors arrive from a shared link, LinkedIn or a CV, on phone or desktop. Produ
 ## Brand Commitments
 - No photo of Fazeen on the site.
 - Do not mention fellowship applications.
-- Reference for motion and presentation: mendili.xyz (product films, stacking cards, playful details).
+- Reference for motion and presentation: mendili.xyz (product films, playful details). Do not stack or overlap the project cards.
 
 ## Evidence on Hand
 - Films of Take a Breath, EasyG and Chairside in `public/video`.
@@ -39,3 +39,4 @@ Visitors arrive from a shared link, LinkedIn or a CV, on phone or desktop. Produ
 1. Show the product working before describing it.
 2. State only what is true today, and label unfinished work as unfinished.
 3. Write plainly, in the first person.
+4. No em dashes, slogans or AI-sounding phrases. Say what a thing does, in short whole sentences.

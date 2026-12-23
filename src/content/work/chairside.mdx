@@ -1,8 +1,8 @@
 ---
 title: "Chairside"
-tagline: "Spoken OSCE practice for overseas dentists, with a patient who talks back."
+tagline: "Speaking practice for the ORE Part 2 dental exam, with a simulated patient."
 role: "Independent"
-period: "2026 – present"
+period: "2026 to present"
 status: "Live"
 stack: ["TanStack Start", "React 19", "TypeScript", "Cloudflare Agents", "Workers AI", "SwiftUI"]
 links:
@@ -15,26 +15,26 @@ import Clip from "../../components/Clip.astro";
 
 ## What it is
 
-Chairside is voice-based practice for ORE Part 2, the practical exam that overseas-qualified dentists take to register in the UK. You read the brief for one minute, then have five minutes to talk to a simulated patient. Afterwards, a separate examiner marks the conversation.
+Chairside is voice practice for ORE Part 2, the practical exam that overseas-qualified dentists take to register in the UK. You read the brief for one minute, then have five minutes to talk to a simulated patient. A separate examiner then marks the conversation.
 
-<Clip name="chairside" label="Film of Chairside being used" />
+<Clip name="chairside" shape="4 / 3" label="Film of a Chairside practice conversation and its example marking" />
 
 ## The problem
 
-Many candidates rehearse alone. They have nobody to play the patient, and nobody to tell them what they missed. Chairside gives them the pressure of the room and a clear record of what happened in it.
+Many candidates rehearse alone. They have nobody to play the patient and nobody to tell them what they missed.
 
 ## How it works
 
-The patient is spoken and timed, keeps to a fixed history and only answers what is asked. There are no hints on screen during a station.
+The patient speaks, keeps to a fixed history and answers only what you ask. The station is timed and shows no hints.
 
-The examiner runs after the conversation, separately from the patient. Marks are tied to evidence in the transcript, and feedback ends with three things to practise. If the audio fails or a phrase is misheard, that is flagged as uncertain rather than counted against the candidate.
+The examiner runs after the conversation, separately from the patient. It ties each mark to a line in the transcript and ends with three things to practise. If the audio fails or a phrase is misheard, the examiner flags it as uncertain and does not count it against you.
 
-There are more than 100 stations, covering areas such as consent, complaints, safeguarding and medical emergencies.
+There are more than 100 stations. They cover areas such as consent, complaints, safeguarding and medical emergencies.
 
 ## On iPhone and iPad
 
-There is also a native SwiftUI app, with its own voice client and design system. It shares a backend with the web app, so the stations, patient and marking are the same on both. It also covers Diagnosis and Treatment Planning practice, where you work through examination findings and radiographs before setting out a plan.
+There is also a native SwiftUI app. It uses the same backend as the web app, so the stations, patient and marking are the same. It also covers Diagnosis and Treatment Planning, where you work through examination findings and radiographs and then set out a plan.
 
 ## Where it's at
 
-The web app is live. You need an account to start, and the first stations are free. The iPhone and iPad app is in development and not yet on the App Store. The marking rubrics are still drafts awaiting tutor calibration, so scores are practice feedback, not official ORE marks or a prediction of passing.
+The web app is live. You need an account to start, and the first stations are free. The iPhone and iPad app is in development and not yet on the App Store. The marking rubrics are drafts that a tutor has not yet checked, so scores are practice feedback. They are not official ORE marks and do not predict a pass.

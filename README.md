@@ -1,6 +1,6 @@
 # fazeen.dev
 
-Personal site, portfolio, and writing of **Dr Fazeen Nasser** — emergency medicine clinician at Barts Health NHS Trust and founding engineer of [Peerr.io](https://peerr.io) and [Aiigent.io](https://aiigent.io).
+Personal site and portfolio of **Dr Fazeen Nasser**, an emergency medicine doctor who builds medical software.
 
 Live at **[fazeen.dev](https://fazeen.dev)**.
 
@@ -22,7 +22,7 @@ Built with [Astro](https://astro.build) and deployed on [Cloudflare Workers](htt
 │   ├── components/         # Reusable Astro components
 │   ├── content/work/       # Case-study / project MDX entries
 │   ├── layouts/            # Page layouts
-│   ├── pages/              # Routes — index, about, cv, now, contact, work
+│   ├── pages/              # Routes: index, about, cv, now, contact, work
 │   ├── styles/             # Global styles
 │   ├── consts.ts           # Site title, description, URL
 │   └── content.config.ts   # Content collection schemas

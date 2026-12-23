@@ -1,8 +1,8 @@
 ---
 title: "Aide"
-tagline: "AI-assisted clinical guideline retrieval for Emergency Departments."
+tagline: "Search for an emergency department's own guidelines, with the source shown."
 role: "Independent"
-period: "2025 – present"
+period: "2025 to present"
 status: "In development"
 stack: ["React 19", "Convex", "LLM", "RAG"]
 links:
@@ -10,18 +10,25 @@ links:
 order: 5
 featured: true
 ---
+
 ## What it is
 
-Aide is a clinical guideline retrieval platform for Emergency Departments. It lets any clinician — consultant, registrar, locum on their first shift — ask plain-English questions and get source-cited answers from locally uploaded protocols, pathways, and logistical information. *Where is the difficult airway trolley? What's our sepsis pathway? Who do I call for a paediatric head injury?* Aide retrieves what the department has already decided is correct, and presents it in seconds. It does not triage, diagnose, or recommend treatment.
+Aide answers questions from an emergency department's own guidelines. Staff ask in plain English, for example *Where is the difficult airway trolley?* or *What's our sepsis pathway?* Aide finds the answer in documents the department has uploaded and shows the source. It does not triage, diagnose or recommend treatment.
 
 ## Why I built it
 
-On a busy night shift, a foundation doctor asked me which sepsis pathway to follow for a deteriorating patient — our Trust protocol or the NICE guideline they'd found online. Our local protocol was buried three clicks deep on the intranet, last updated eighteen months ago, and the search returned forty irrelevant results. We got it right because I knew where to look. A locum on their first shift would not have. This repeats daily across London. It is not a knowledge gap — it is an access gap, with real consequences for patient safety.
+On a night shift, a foundation doctor asked me which sepsis pathway to follow for a deteriorating patient: our Trust protocol or the NICE guideline they had found online. Our protocol was three clicks deep on the intranet and had last been updated eighteen months earlier. The search returned forty irrelevant results. I knew where to look. A locum on their first shift would not have.
 
 ## What I did
 
-Designed and built the platform single-handedly in React 19 with Convex as the real-time database and an LLM-based retrieval-augmented generation agent. Automated PDF and DOCX ingestion into a standardised knowledge base. Source-cited answers with confidence scoring. Built-in clinician feedback on every response. Usage analytics and full audit trail. Administrators update content through the UI — no IT tickets, no version hell.
+I designed and built the whole platform in React 19, with Convex as the database and an LLM agent that retrieves from the uploaded documents.
+
+- It reads PDF and DOCX files into one knowledge base.
+- Each answer cites its source and carries a confidence score.
+- Clinicians can leave feedback on every answer.
+- It keeps usage analytics and a full audit trail.
+- Administrators update the content themselves, without an IT ticket.
 
 ## Where it's at
 
-Deployed on production infrastructure and still in development. It has not yet had a formal clinical safety case or evaluation.
+It is deployed and still in development. It has not yet had a formal clinical safety case or evaluation.

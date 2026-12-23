@@ -1,18 +1,11 @@
 ---
 /**
- * The hero headline with a live monitor trace beneath it. The trace starts as a
- * heartbeat and turns into a square wave: patients on one side, software on the
- * other. Pointing at either phrase switches the whole trace; pressing it adds a beat.
+ * A live monitor trace that runs the full width of the page. It starts as a
+ * heartbeat and becomes a digital signal halfway across. Decorative.
  */
 ---
 
-<hero-trace class="block">
-	<h1 class="display">
-		I <button type="button" data-mode="0">see patients</button> in A&amp;E and
-		<button type="button" data-mode="1">build the tools</button> we wish we had.
-	</h1>
-	<canvas aria-hidden="true"></canvas>
-</hero-trace>
+<hero-trace aria-hidden="true"><canvas></canvas></hero-trace>
 
 <script>
 		const SPEED = 170; // px per second
@@ -40,7 +33,6 @@
 		private phase = 0;
 		private last = 0;
 		private raf = 0;
-		private mode: number | null = null;
 		private blend = 0;
 		private width = 0;
 		private beat = 230; // px
@@ -50,19 +42,6 @@
 
 		connectedCallback() {
 			this.canvas = this.querySelector("canvas")!;
-			this.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach((b) => {
-				const on = () => this.setMode(Number(b.dataset.mode));
-				const off = () => this.setMode(null);
-				b.addEventListener("pointerenter", on);
-				b.addEventListener("pointerleave", off);
-				b.addEventListener("focus", on);
-				b.addEventListener("blur", off);
-				b.addEventListener("click", () => {
-					on();
-					this.phase = 0.3; // jump to the next beat
-				});
-			});
-
 			const resize = new ResizeObserver(() => this.resize());
 			resize.observe(this.canvas);
 			const view = new IntersectionObserver(([e]) => {
@@ -81,18 +60,9 @@
 			this.observers.forEach((o) => o.disconnect());
 		}
 
-		private setMode(mode: number | null) {
-			this.mode = mode;
-			this.toggleAttribute("data-active", mode !== null);
-			if (this.still) {
-				this.fill();
-				this.draw();
-			}
-		}
-
 		/** Trace height at a screen position: heartbeat on the left, square wave on the right. */
 		private level(x: number, phase: number) {
-			const mix = this.mode ?? (x / this.width > 0.5 ? 1 : 0);
+			const mix = x / this.width > 0.5 ? 1 : 0;
 			this.blend = this.still || x === 0 ? mix : this.blend + (mix - this.blend) * 0.06;
 			return this.blend < 0.5 ? ecg(phase) : square(phase);
 		}
@@ -137,30 +107,31 @@
 		private draw() {
 			const c = this.canvas.getContext("2d")!;
 			const { width: w, height: h, head } = this;
-			const styles = getComputedStyle(this);
-			const y = (x: number) => h * 0.78 - this.samples[x] * h * 0.7;
+			const y = (x: number) => h * 0.76 - this.samples[x] * h * 0.68;
+			const end = Math.floor(head) - 1;
 			c.clearRect(0, 0, w, h);
-			c.lineWidth = 2;
+			c.lineWidth = 1.75;
 			c.lineJoin = "round";
-			c.strokeStyle = styles.getPropertyValue("--accent");
-			c.beginPath();
-			let pen = false;
-			for (let x = 0; x < this.samples.length; x++) {
-				const ahead = head < 0 ? GAP : (x - head + w) % w;
-				if (ahead < GAP) {
-					pen = false;
-					continue;
-				}
-				if (pen) c.lineTo(x, y(x));
-				else c.moveTo(x, y(x));
-				pen = true;
-			}
-			c.stroke();
-			if (head >= 0) {
-				const x = Math.max(0, Math.floor(head) - 1);
-				c.fillStyle = styles.getPropertyValue("--accent");
+			c.strokeStyle = getComputedStyle(this).getPropertyValue("--accent");
+			// Drawn in short runs so the line fades with age, like phosphor.
+			const run = 12;
+			for (let age = GAP; age < w; age += run) {
+				const from = (end + age) % w;
+				c.globalAlpha = head < 0 ? 0.7 : 0.18 + 0.82 * (age / w) ** 2;
 				c.beginPath();
-				c.arc(x, y(x), 4.5, 0, Math.PI * 2);
+				for (let i = 0; i <= run && age + i <= w; i++) {
+					const x = Math.floor(from + i);
+					if (x >= this.samples.length) break;
+					if (i === 0) c.moveTo(x, y(x));
+					else c.lineTo(x, y(x));
+				}
+				c.stroke();
+			}
+			c.globalAlpha = 1;
+			if (end >= 0) {
+				c.fillStyle = c.strokeStyle;
+				c.beginPath();
+				c.arc(end, y(end), 3.5, 0, Math.PI * 2);
 				c.fill();
 			}
 		}
@@ -170,44 +141,15 @@
 </script>
 
 <style>
-	h1 {
-		max-width: 13em;
-		transition: color 0.35s;
-	}
-
-	button {
-		display: inline;
-		padding: 0;
-		font: inherit;
-		letter-spacing: inherit;
-		color: var(--fg);
-		cursor: pointer;
-		text-decoration: underline;
-		text-decoration-thickness: 0.035em;
-		text-underline-offset: 0.12em;
-		text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-		transition:
-			color 0.35s,
-			text-decoration-color 0.35s;
-	}
-
-	[data-active] h1 {
-		color: color-mix(in srgb, var(--fg) 38%, var(--bg));
-	}
-
-	[data-active] button {
-		color: inherit;
-	}
-
-	[data-active] button:is(:hover, :focus-visible) {
-		color: var(--accent);
-		text-decoration-color: currentColor;
+	hero-trace {
+		display: block;
+		margin-inline: calc(50% - 50vw);
+		overflow: hidden;
 	}
 
 	canvas {
 		display: block;
 		width: 100%;
-		height: clamp(4.5rem, 9vw, 7rem);
-		margin-top: 1.5rem;
+		height: clamp(4rem, 7vw, 6rem);
 	}
 </style>

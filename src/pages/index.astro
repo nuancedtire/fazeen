@@ -1,84 +1,233 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Arrow from "../components/Arrow.astro";
-import FeatureStack from "../components/FeatureStack.astro";
+import Clip from "../components/Clip.astro";
+import Feature from "../components/Feature.astro";
 import HeroTrace from "../components/HeroTrace.astro";
-import NowText from "../components/NowText.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import Peek from "../components/Peek.astro";
+import PhoneShowcase from "../components/PhoneShowcase.astro";
+import { CONTACT_EMAIL } from "../consts";
 import { getEntry } from "astro:content";
 
 export const prerender = true;
 
 const work = async (id: string) => (await getEntry("work", id))!;
+const [takeABreath, easyg, chairside, synapse] = await Promise.all(
+	["take-a-breath", "easyg", "chairside", "synapse"].map(work),
+);
 
-const features = [
-	{
-		entry: await work("take-a-breath"),
-		clip: "take-a-breath",
-		action: "Play the game",
-		text: "A cosy 3D game about running Resus overnight. Examine breathless patients, read the gas, then choose what they breathe.",
-	},
-	{
-		entry: await work("easyg"),
-		clip: "easyg",
-		action: "Open EasyG",
-		text: "ECG teaching that starts from the heart, not the pattern. Play any of 49 conditions and watch the muscle make each wave.",
-	},
-	{
-		entry: await work("chairside"),
-		clip: "chairside",
-		action: "Visit Chairside",
-		text: "Overseas dentists rehearse their UK practical exam out loud, with a patient who answers back. A separate examiner then marks the conversation.",
-	},
-	{
-		entry: await work("synapse"),
-		text: "An iPhone app for the MRCEM Primary exam. It sets a fixed amount of work each day, so you can open it after a shift and just start.",
-		screens: [
-			{ src: "/synapse/today.webp", title: "Today", text: "", alt: "Synapse Today page with a daily mix and a start button" },
-			{ src: "/synapse/library.webp", title: "Library", text: "", alt: "Synapse notes library with illustrated subject cards" },
-			{ src: "/synapse/search.webp", title: "Search", text: "", alt: "Synapse search page with browse categories" },
-		],
-	},
+const screens = [
+	{ src: "/synapse/today.webp", title: "Today", text: "", alt: "Synapse Today page with a daily mix and a start button" },
+	{ src: "/synapse/library.webp", title: "Library", text: "", alt: "Synapse notes library with illustrated subject cards" },
+	{ src: "/synapse/search.webp", title: "Search", text: "", alt: "Synapse search page with browse categories" },
 ];
 
-const earlier = [await work("aide"), await work("neurallymed"), await work("dailyrounds")];
+const other = [
+	{ id: "neurallymed", title: "NeurallyMed", text: "An AI exam platform for doctors moving to the UK. I built it independently. It was acquired in 2023." },
+	{ id: "dailyrounds", title: "DailyRounds / Marrow", text: "A medical education platform in India with over 500,000 users. I was the medical lead for two and a half years." },
+	{ id: "aide", title: "Aide", text: "Answers questions from an emergency department's own guidelines and shows the source. In development." },
+];
 ---
 
 <BaseLayout>
 	<div class="container-page">
-		<section class="pt-12 md:pt-20">
-			<HeroTrace />
-
-			<div class="mt-8 md:mt-10 md:ml-auto md:w-[62%]">
+		<section class="pt-12 md:pt-16">
+			<h1 class="display">I'm an A&amp;E doctor and I&nbsp;build medical software.</h1>
+			<div class="intro">
 				<p class="lead">
-					I'm Fazeen Nasser, an emergency medicine doctor in London. I design and
-					build clinical software myself, starting from problems I see on shift.
+					I'm Fazeen Nasser. I work at Whipps Cross Hospital in London, and I
+					design and build the software myself. I also founded NeurallyMed, an exam
+					platform that was acquired in 2023.
 				</p>
-				<div class="mt-6 flex flex-wrap gap-3">
-					<a href="#work" class="btn btn--primary">See the work <Arrow direction="down" /></a>
-					<a href="/contact" class="btn">Get in touch</a>
+				<a href="/contact" class="btn">Get in touch</a>
+			</div>
+			<HeroTrace />
+		</section>
+
+		<section aria-labelledby="work">
+			<h2 id="work" class="sr-only">Recent work</h2>
+			<Feature entry={takeABreath} action="Play the game" lead>
+				<Clip slot="media" name="take-a-breath" label="Film of a patient being examined and treated in Take a Breath" />
+				A free browser game set in Resus overnight. You examine breathless patients,
+				read the blood gas and choose their breathing support.
+			</Feature>
+
+			<div class="pair">
+				<Feature entry={easyg} action="Open EasyG">
+					<Clip slot="media" name="easyg" shape="4 / 3" label="Film of EasyG playing ventricular tachycardia on a 3D heart" />
+					An ECG teaching tool with a 3D heart. Play any of 49 conditions and see which
+					part of the heart makes each wave.
+				</Feature>
+				<Feature entry={chairside} action="Visit Chairside">
+					<Clip slot="media" name="chairside" shape="4 / 3" label="Film of a Chairside practice conversation and its example marking" />
+					Speaking practice for the exam overseas dentists take to register in the UK.
+					You talk to a simulated patient, then a separate examiner marks it.
+				</Feature>
+			</div>
+
+			<div class="pair">
+				<Feature entry={synapse}>
+					<div slot="media" class="stage">
+						<PhoneShowcase label="Synapse app screens" {screens} compact />
+					</div>
+					An iPhone app for revising MRCEM Primary, the first emergency medicine exam.
+					It sets a fixed amount of work each day.
+				</Feature>
+
+				<div class="other">
+					<h2>Other work</h2>
+					<ul>
+						{
+							other.map(({ id, title, text }) => (
+								<li>
+									<a href={`/work/${id}`}>
+										<span class="name">
+											{title} <Arrow />
+										</span>
+										<span class="text">{text}</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+					<a href="/work" class="link">See all projects</a>
 				</div>
 			</div>
 		</section>
 
-		<section id="work" class="mt-24 md:mt-32">
-			<h2 class="page-title mb-8 md:mb-12">Recent work</h2>
-			<FeatureStack items={features} />
-		</section>
-
-		<section class="mt-28 md:mt-40" data-lit>
-			<h2 class="page-title mb-8 text-accent">Now</h2>
-			<NowText />
-		</section>
-
-		<section class="mt-28 md:mt-40">
-			<div class="flex items-baseline justify-between gap-4 mb-6">
-				<h2 class="page-title">Before that</h2>
-				<a href="/work" class="link inline-flex items-center gap-1.5 whitespace-nowrap">All projects <Arrow /></a>
-			</div>
-			<div class="border-b border-rule">
-				{earlier.map((entry) => <ProjectCard {entry} />)}
-			</div>
+		<section class="close">
+			<h2 class="sr-only">Now</h2>
+			<p>
+				I work full-time in A&amp;E. I'm also making more games about Resus, after
+				<Peek href="/work/take-a-breath" src="/video/take-a-breath.webp">Take a Breath</Peek>.
+			</p>
+			<p>
+				Email me at <a href={`mailto:${CONTACT_EMAIL}`} class="mail">{CONTACT_EMAIL}</a>
+			</p>
 		</section>
 	</div>
 </BaseLayout>
+
+<style>
+	h1 {
+		max-width: 12.5em;
+	}
+
+	.intro {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem 3rem;
+		margin-top: 1.5rem;
+	}
+
+	.intro .lead {
+		flex: 1 1 24rem;
+		max-width: 38rem;
+	}
+
+	:global(hero-trace) {
+		margin-block: 1.75rem 1.5rem;
+	}
+
+	.pair {
+		display: grid;
+		gap: 4rem 2.5rem;
+		margin-top: 4rem;
+	}
+
+	/* The phone runs off the bottom of its stage. */
+	.stage {
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		border-radius: 14px;
+		background: linear-gradient(160deg, #dfe6cf, #cfe0dc 55%, #ddd3ea);
+	}
+
+	.other {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.other h2 {
+		font-family: var(--font-serif);
+		font-weight: 400;
+		font-size: 1.875rem;
+		line-height: 1.15;
+	}
+
+	.other ul {
+		width: 100%;
+		margin-block: 1rem 1.5rem;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.other li {
+		border-top: 1px solid var(--rule);
+	}
+
+	.other li a {
+		display: block;
+		padding-block: 1.25rem;
+	}
+
+	.name {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-weight: 500;
+		transition: color 0.15s;
+	}
+
+	.name :global(svg) {
+		color: var(--fg-subtle);
+		transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
+	.other li a:hover .name {
+		color: var(--accent);
+	}
+
+	.other li a:hover .name :global(svg) {
+		transform: translateX(3px);
+	}
+
+	.text {
+		display: block;
+		max-width: 32rem;
+		margin-top: 0.25rem;
+		line-height: 1.6;
+		color: var(--fg-muted);
+	}
+
+	.close {
+		display: grid;
+		gap: 0.75em;
+		max-width: 26em;
+		margin-block: 7rem 2rem;
+		font-family: var(--font-serif);
+		font-size: clamp(1.625rem, 3vw, 2.25rem);
+		line-height: 1.25;
+	}
+
+	.mail {
+		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-thickness: 0.05em;
+		text-underline-offset: 0.14em;
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	}
+
+	.mail:hover {
+		text-decoration-color: currentColor;
+	}
+
+	@media (min-width: 768px) {
+		.pair {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			margin-top: 6rem;
+		}
+	}
+</style>

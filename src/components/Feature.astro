@@ -1,0 +1,126 @@
+---
+/** One project on the homepage: its film or screens, then what it is and where to go. */
+import type { CollectionEntry } from "astro:content";
+import Arrow from "./Arrow.astro";
+import StatusPill from "./StatusPill.astro";
+
+interface Props {
+	entry: CollectionEntry<"work">;
+	action?: string;
+	lead?: boolean;
+}
+
+const { entry, action, lead = false } = Astro.props;
+const { title, links, status } = entry.data;
+---
+
+<article class:list={["feature", lead && "feature--lead"]}>
+	<slot name="media" />
+	<div class="words">
+		<div class="copy">
+			<h3>
+				<a href={`/work/${entry.id}`} transition:name={`project-title-${entry.id}`}>{title}</a>
+				{!links?.live && <StatusPill {status} />}
+			</h3>
+			<p><slot /></p>
+		</div>
+		<div class="actions">
+			{
+				links?.live && (
+					<a
+						href={links.live}
+						target="_blank"
+						rel="noopener noreferrer"
+						class:list={["btn", lead && "btn--primary"]}
+					>
+						{action} <Arrow direction="out" />
+					</a>
+				)
+			}
+			<a href={`/work/${entry.id}`} class="more" aria-label={`More about ${title}`}>
+				{links?.live ? "How it works" : "See the screens"} <Arrow />
+			</a>
+		</div>
+	</div>
+</article>
+
+<style>
+	.words {
+		display: grid;
+		gap: 1.25rem;
+		margin-top: 1.25rem;
+	}
+
+	h3 {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.75rem;
+		font-family: var(--font-serif);
+		font-weight: 400;
+		font-size: 1.875rem;
+		line-height: 1.15;
+	}
+
+	h3 a {
+		transition: color 0.15s;
+	}
+
+	h3 a:hover {
+		color: var(--accent);
+	}
+
+	p {
+		max-width: 36rem;
+		margin-top: 0.5rem;
+		line-height: 1.65;
+		color: var(--fg-muted);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+	}
+
+	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding-block: 0.5rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--fg-muted);
+		transition: color 0.15s;
+	}
+
+	.more:hover {
+		color: var(--fg);
+	}
+
+	.more :global(svg) {
+		transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
+	.more:hover :global(svg) {
+		transform: translateX(3px);
+	}
+
+	@media (min-width: 768px) {
+		.feature--lead h3 {
+			font-size: 2.5rem;
+		}
+
+		.feature--lead .words {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: start;
+			gap: 3rem;
+			margin-top: 1.5rem;
+		}
+
+		.feature--lead .actions {
+			padding-top: 0.35rem;
+		}
+	}
+</style>

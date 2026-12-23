@@ -52,7 +52,18 @@ const { label, screens, width = 691, height = 1500, compact = false } = Astro.pr
 				))
 			}
 		</ol>
-		<button type="button" class="toggle meta" data-toggle hidden>Pause</button>
+		<button type="button" class="toggle meta" data-toggle hidden aria-label="Pause">
+			{
+				compact ? (
+					<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+						<path class="pause" d="M3.5 2h2.4v10H3.5zM8.1 2h2.4v10H8.1z" />
+						<path class="play" d="M4 1.8v10.4L12 7z" />
+					</svg>
+				) : (
+					<span data-text>Pause</span>
+				)
+			}
+		</button>
 	</div>
 </phone-showcase>
 
@@ -98,7 +109,11 @@ const { label, screens, width = 691, height = 1500, compact = false } = Astro.pr
 
 		private setPlaying(on: boolean) {
 			this.playing = on;
-			this.querySelector("[data-toggle]")!.textContent = on ? "Pause" : "Play";
+			const label = on ? "Pause" : "Play";
+			const text = this.querySelector("[data-text]");
+			if (text) text.textContent = label;
+			this.querySelector("[data-toggle]")!.setAttribute("aria-label", label);
+			this.toggleAttribute("data-stopped", !on);
 			this.schedule();
 		}
 
@@ -291,7 +306,7 @@ const { label, screens, width = 691, height = 1500, compact = false } = Astro.pr
 		margin: 0;
 		padding-top: 7%;
 	}
-	[data-compact] .phone { width: 38%; }
+	[data-compact] .phone { width: 46%; }
 	[data-compact] .steps { display: none; }
 	[data-compact] .toggle {
 		position: absolute;
@@ -299,11 +314,27 @@ const { label, screens, width = 691, height = 1500, compact = false } = Astro.pr
 		right: 0.75rem;
 		bottom: 0.75rem;
 		margin: 0;
-		padding: 0.4rem 0.8rem;
-		border-radius: 999px;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border-radius: 50%;
 		color: #fff;
 		background: rgb(12 14 18 / 0.72);
+		opacity: 0;
+		transition: opacity 0.2s;
 	}
+	[data-compact] .toggle[hidden] { display: none; }
+	[data-compact]:hover .toggle,
+	[data-compact] .toggle:focus-visible,
+	[data-stopped] .toggle { opacity: 1; }
+	@media (hover: none) {
+		[data-compact] .toggle { opacity: 1; }
+	}
+	.play,
+	[data-stopped] .pause { display: none; }
+	[data-stopped] .play { display: block; }
 
 	@media (max-width: 720px) {
 		.showcase {

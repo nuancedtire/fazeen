@@ -12,7 +12,7 @@ const { entry } = Astro.props;
 const { title, tagline, role, period, status, stack, links } = entry.data;
 ---
 
-<BaseLayout title={`${title} — ${tagline}`} description={tagline}>
+<BaseLayout title={title} description={tagline}>
     <div class="container-page pt-10 md:pt-14">
         <!-- Back link -->
         <a

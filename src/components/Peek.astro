@@ -1,5 +1,5 @@
 ---
-/** An inline link with a thumbnail that opens into a larger preview on hover or focus. */
+/** An inline link that shows a preview picture on hover or focus. */
 interface Props {
 	href: string;
 	src: string;
@@ -8,15 +8,12 @@ interface Props {
 const { href, src } = Astro.props;
 ---
 
-<a href={href} class="peek"><span class="text"><slot /></span>&nbsp;<span class="thumb" aria-hidden="true"><img src={src} alt="" width="1200" height="750" loading="lazy" /></span></a>
+<a href={href} class="peek"><slot /><img src={src} alt="" loading="lazy" /></a>
 
 <style>
 	.peek {
 		position: relative;
 		white-space: nowrap;
-	}
-
-	.text {
 		text-decoration: underline;
 		text-decoration-thickness: 0.05em;
 		text-underline-offset: 0.14em;
@@ -24,37 +21,40 @@ const { href, src } = Astro.props;
 		transition: text-decoration-color 0.2s;
 	}
 
-	.peek:hover .text {
+	.peek:hover {
 		text-decoration-color: currentColor;
 	}
 
-	.thumb {
-		position: relative;
-		display: inline-block;
-		width: 1.15em;
-		height: 0.72em;
-	}
-
 	img {
+		display: none;
 		position: absolute;
 		z-index: 5;
-		bottom: 0;
+		bottom: calc(100% + 0.25rem);
 		left: 50%;
-		width: 100%;
+		width: 20rem;
 		max-width: none;
-		border-radius: 0.12em;
-		translate: -50% 0;
+		border-radius: 10px;
+		box-shadow: 0 1.25rem 2.5rem -0.75rem rgb(0 0 0 / 0.45);
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translate(-50%, 0.75rem) scale(0.92);
+		transform-origin: 50% 100%;
 		transition:
-			width 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-			bottom 0.5s cubic-bezier(0.23, 1, 0.32, 1),
-			box-shadow 0.5s;
+			opacity 0.2s,
+			visibility 0.2s,
+			transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
 	}
 
-	@media (hover: hover) {
+	@media (hover: hover) and (min-width: 768px) {
+		img {
+			display: block;
+		}
+
 		.peek:is(:hover, :focus-visible) img {
-			bottom: 1em;
-			width: min(20rem, 60vw);
-			box-shadow: 0 1.25rem 2.5rem -0.75rem rgb(0 0 0 / 0.45);
+			opacity: 1;
+			visibility: visible;
+			transform: translate(-50%, 0);
 		}
 	}
 
