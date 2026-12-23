@@ -1,31 +1,26 @@
 ---
+import { NAV_LINKS } from "../consts";
 const year = new Date().getFullYear();
 
-const navLinks = [
-	{ href: "/work", label: "Work" },
-	{ href: "/now", label: "Now" },
-	{ href: "/cv", label: "CV" },
-	{ href: "/contact", label: "Contact" },
-];
 ---
 
 <footer class="border-t border-rule mt-20 md:mt-28">
-	<div class="max-w-[1100px] mx-auto px-6 py-10 md:py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+	<div class="container-page py-10 md:py-12 grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr] gap-8">
 		<!-- Left: name + tagline + copyright -->
-		<div class="flex flex-col gap-3">
+		<div class="col-span-2 md:col-span-1 flex flex-col gap-3">
 			<a href="/" class="text-fg font-medium hover:text-accent transition-colors">
 				Fazeen Nasser
 			</a>
 			<p class="text-sm text-fg-muted leading-relaxed">
-				Emergency medicine clinician.<br />Clinical AI builder.
+				Emergency medicine doctor.<br />Medical software developer.
 			</p>
-			<p class="meta text-fg-subtle">&copy; {year} Dr Fazeen Nasser</p>
+			<p class="meta">&copy; {year} Dr Fazeen Nasser</p>
 		</div>
 
 		<!-- Middle: nav links -->
 		<nav aria-label="Footer" class="flex flex-col gap-2">
 			{
-				navLinks.map(({ href, label }) => (
+				NAV_LINKS.map(({ href, label }) => (
 					<a href={href} class="text-sm text-fg-muted hover:text-fg transition-colors">
 						{label}
 					</a>
@@ -34,7 +29,7 @@ const navLinks = [
 		</nav>
 
 		<!-- Right: socials -->
-		<div class="flex flex-col gap-3">
+		<div class="flex flex-col gap-2">
 			<a
 				href="mailto:me@fazeen.dev"
 				class="text-sm text-fg-muted hover:text-fg transition-colors"

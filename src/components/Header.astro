@@ -1,12 +1,7 @@
 ---
+import { NAV_LINKS } from "../consts";
 import ThemeToggle from "./ThemeToggle.astro";
 
-const navLinks = [
-	{ href: "/work", label: "Work" },
-	{ href: "/now", label: "Now" },
-	{ href: "/cv", label: "CV" },
-	{ href: "/contact", label: "Contact" },
-];
 
 const pathname = Astro.url.pathname;
 ---
@@ -15,11 +10,11 @@ const pathname = Astro.url.pathname;
 	class="sticky top-0 z-50 border-b border-rule"
 	style="background-color: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px);"
 >
-	<div class="max-w-[1100px] mx-auto px-6 h-14 flex items-center justify-between">
+	<div class="container-page h-14 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center">
 		<a
 			href="/"
 			class="font-mono text-sm text-fg-muted hover:text-fg transition-colors"
-			aria-label="Fazeen Nasser — Home"
+			aria-label="Fazeen Nasser, home"
 		>
 			fazeen.dev
 		</a>
@@ -27,15 +22,12 @@ const pathname = Astro.url.pathname;
 		<!-- Desktop nav -->
 		<nav aria-label="Primary" class="hidden md:flex items-center gap-0.5">
 			{
-				navLinks.map(({ href, label }) => {
-					const isActive =
-						href === "/"
-							? pathname === "/"
-							: pathname.startsWith(href);
+				NAV_LINKS.map(({ href, label }) => {
+					const isActive = pathname.startsWith(href);
 					return (
 						<a
 							href={href}
-							class={`nav-link ${isActive ? "nav-link--active" : ""}`}
+							class="nav-link"
 							aria-current={isActive ? "page" : undefined}
 						>
 							{label}
@@ -45,7 +37,7 @@ const pathname = Astro.url.pathname;
 			}
 		</nav>
 
-		<div class="flex items-center gap-3">
+		<div class="flex items-center justify-self-end gap-1 -mr-2">
 			<ThemeToggle />
 
 			<!-- Mobile hamburger -->
@@ -93,24 +85,15 @@ const pathname = Astro.url.pathname;
 	<div
 		id="mobile-menu"
 		class="hidden md:hidden border-t border-rule"
-		role="dialog"
-		aria-label="Navigation menu"
 	>
-		<nav class="flex flex-col px-6 py-4 gap-1">
+		<nav aria-label="Primary" class="container-page flex flex-col py-3 gap-1">
 			{
-				navLinks.map(({ href, label }) => {
-					const isActive =
-						href === "/"
-							? pathname === "/"
-							: pathname.startsWith(href);
+				NAV_LINKS.map(({ href, label }) => {
+					const isActive = pathname.startsWith(href);
 					return (
 						<a
 							href={href}
-							class={`px-3 py-2.5 text-sm rounded transition-colors ${
-								isActive
-									? "text-fg bg-bg-elev"
-									: "text-fg-muted hover:text-fg hover:bg-bg-elev"
-							}`}
+							class="nav-link -mx-3 py-2.5"
 							aria-current={isActive ? "page" : undefined}
 						>
 							{label}
@@ -126,27 +109,22 @@ const pathname = Astro.url.pathname;
 	function initMobileMenu() {
 		const toggle = document.getElementById("mobile-menu-toggle");
 		const menu = document.getElementById("mobile-menu");
-		const iconMenu = document.getElementById("icon-menu");
-		const iconClose = document.getElementById("icon-close");
+		if (!toggle || !menu) return;
 
-		// Reset menu state on navigation
-		menu?.classList.add('hidden');
-		iconMenu?.classList.remove('hidden');
-		iconClose?.classList.add('hidden');
-		toggle?.setAttribute('aria-expanded', 'false');
+		const setOpen = (open: boolean) => {
+			menu.classList.toggle("hidden", !open);
+			document.getElementById("icon-menu")?.classList.toggle("hidden", open);
+			document.getElementById("icon-close")?.classList.toggle("hidden", !open);
+			toggle.setAttribute("aria-expanded", String(open));
+			toggle.setAttribute("aria-label", `${open ? "Close" : "Open"} navigation menu`);
+		};
 
-		toggle?.addEventListener('click', () => {
-			const isOpen = !menu?.classList.contains('hidden');
-			if (isOpen) {
-				menu?.classList.add('hidden');
-				iconMenu?.classList.remove('hidden');
-				iconClose?.classList.add('hidden');
-				toggle.setAttribute('aria-expanded', 'false');
-			} else {
-				menu?.classList.remove('hidden');
-				iconMenu?.classList.add('hidden');
-				iconClose?.classList.remove('hidden');
-				toggle.setAttribute('aria-expanded', 'true');
+		setOpen(false);
+		toggle.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
+		toggle.closest("header")?.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && !menu.classList.contains("hidden")) {
+				setOpen(false);
+				toggle.focus();
 			}
 		});
 	}

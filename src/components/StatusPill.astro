@@ -1,0 +1,16 @@
+---
+interface Props {
+	status: string;
+}
+
+const { status } = Astro.props;
+const s = status.toLowerCase();
+
+const tone = /live|active/.test(s)
+	? "pill--live"
+	: /acquired|place/.test(s)
+		? "pill--warm"
+		: undefined;
+---
+
+<span class:list={["pill", tone]}>{status}</span>

@@ -1,0 +1,38 @@
+---
+title: "EasyG"
+tagline: "An ECG teaching tool with a 3D heart that moves in time with the trace."
+role: "Independent"
+period: "2026 to present"
+status: "Live"
+stack: ["React 19", "TypeScript", "three.js", "React Three Fiber", "Cloudflare Workers"]
+links:
+  live: "https://easyg.fazeen.dev"
+order: 2
+featured: true
+---
+
+import Clip from "../../components/Clip.astro";
+
+## What it is
+
+EasyG is an ECG learning tool for junior doctors. You drag along an ECG strip, and a 3D heart shows what is happening electrically at that moment. It covers 49 conditions across 72 recordings: rhythms, blocks, infarcts, electrolyte and drug effects, and paced rhythms. It is free and needs no account.
+
+<Clip name="easyg" shape="4 / 3" label="Film of EasyG playing ventricular tachycardia on a 3D heart" />
+
+## Why I built it
+
+Most ECG teaching asks you to match a shape to a name. I wanted junior doctors to be able to look at a trace and explain what the heart is doing to produce it.
+
+## How it works
+
+Every trace is computed from a single heart vector. The strip, the twelve leads, the 3D heart, the conduction route and the narration all read from that one model, so they stay in time with each other.
+
+- **Read** shows the strip, the heart and a written explanation of each part of the beat.
+- **Twelve leads** shows every lead at once and moves the camera to where each lead looks from.
+- **Compare** runs two rhythms side by side on one clock.
+
+You can share any view as a link to that exact moment in the beat.
+
+## Where it's at
+
+It is live and I am still correcting it. A recent accuracy review fixed 13 conditions and added 9, including de Winter, Sgarbossa and bifascicular block. It is a teaching model, not a diagnostic device.

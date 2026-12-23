@@ -1,0 +1,66 @@
+---
+/** An inline link that shows a preview picture on hover or focus. */
+interface Props {
+	href: string;
+	src: string;
+}
+
+const { href, src } = Astro.props;
+---
+
+<a href={href} class="peek"><slot /><img src={src} alt="" loading="lazy" /></a>
+
+<style>
+	.peek {
+		position: relative;
+		white-space: nowrap;
+		text-decoration: underline;
+		text-decoration-thickness: 0.05em;
+		text-underline-offset: 0.14em;
+		text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+		transition: text-decoration-color 0.2s;
+	}
+
+	.peek:hover {
+		text-decoration-color: currentColor;
+	}
+
+	img {
+		display: none;
+		position: absolute;
+		z-index: 5;
+		bottom: calc(100% + 0.25rem);
+		left: 50%;
+		width: 20rem;
+		max-width: none;
+		border-radius: 10px;
+		box-shadow: 0 1.25rem 2.5rem -0.75rem rgb(0 0 0 / 0.45);
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translate(-50%, 0.75rem) scale(0.92);
+		transform-origin: 50% 100%;
+		transition:
+			opacity 0.2s,
+			visibility 0.2s,
+			transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
+	@media (hover: hover) and (min-width: 768px) {
+		img {
+			display: block;
+		}
+
+		.peek:is(:hover, :focus-visible) img {
+			opacity: 1;
+			visibility: visible;
+			transform: translate(-50%, 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		img {
+			transition: none;
+		}
+	}
+</style>

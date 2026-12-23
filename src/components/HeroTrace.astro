@@ -1,0 +1,155 @@
+---
+/**
+ * A live monitor trace that runs the full width of the page. It starts as a
+ * heartbeat and becomes a digital signal halfway across. Decorative.
+ */
+---
+
+<hero-trace aria-hidden="true"><canvas></canvas></hero-trace>
+
+<script>
+		const SPEED = 170; // px per second
+	const GAP = 46; // blank space ahead of the sweep, like a bedside monitor
+
+	const bump = (x: number, at: number, width: number, height: number) =>
+		height * Math.exp(-(((x - at) / width) ** 2));
+
+	/** One beat of lead II, x in 0–1. */
+	const ecg = (x: number) =>
+		bump(x, 0.2, 0.035, 0.13) -
+		bump(x, 0.345, 0.011, 0.12) +
+		bump(x, 0.375, 0.013, 1) -
+		bump(x, 0.405, 0.012, 0.26) +
+		bump(x, 0.63, 0.06, 0.24);
+
+	/** The same beat as logic levels. */
+	const BITS = [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0];
+	const square = (x: number) => (BITS[Math.floor(x * BITS.length) % BITS.length] ? 0.62 : 0);
+
+	class HeroTrace extends HTMLElement {
+		private canvas!: HTMLCanvasElement;
+		private samples = new Float32Array(0);
+		private head = 0;
+		private phase = 0;
+		private last = 0;
+		private raf = 0;
+		private blend = 0;
+		private width = 0;
+		private beat = 230; // px
+		private height = 0;
+		private still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		private observers: { disconnect(): void }[] = [];
+
+		connectedCallback() {
+			this.canvas = this.querySelector("canvas")!;
+			const resize = new ResizeObserver(() => this.resize());
+			resize.observe(this.canvas);
+			const view = new IntersectionObserver(([e]) => {
+				cancelAnimationFrame(this.raf);
+				this.last = 0;
+				if (e.isIntersecting && !this.still) this.raf = requestAnimationFrame(this.frame);
+			});
+			view.observe(this.canvas);
+			const theme = new MutationObserver(() => this.draw());
+			theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+			this.observers = [resize, view, theme];
+		}
+
+		disconnectedCallback() {
+			cancelAnimationFrame(this.raf);
+			this.observers.forEach((o) => o.disconnect());
+		}
+
+		/** Trace height at a screen position: heartbeat on the left, square wave on the right. */
+		private level(x: number, phase: number) {
+			const mix = x / this.width > 0.5 ? 1 : 0;
+			this.blend = this.still || x === 0 ? mix : this.blend + (mix - this.blend) * 0.06;
+			return this.blend < 0.5 ? ecg(phase) : square(phase);
+		}
+
+		private fill() {
+			for (let x = 0; x < this.samples.length; x++)
+				this.samples[x] = this.level(x, (x / this.beat) % 1);
+		}
+
+		private resize() {
+			const { clientWidth: w, clientHeight: h } = this.canvas;
+			if (!w || (w === this.width && h === this.height)) return;
+			const ratio = Math.min(devicePixelRatio, 2);
+			this.width = w;
+			this.height = h;
+			this.beat = w < 600 ? 150 : 230;
+			this.canvas.width = w * ratio;
+			this.canvas.height = h * ratio;
+			this.canvas.getContext("2d")!.setTransform(ratio, 0, 0, ratio, 0, 0);
+			this.samples = new Float32Array(Math.ceil(w));
+			this.fill();
+			this.head = this.still ? -1 : w * 0.72;
+			this.phase = (this.head / this.beat) % 1;
+			this.draw();
+		}
+
+		private frame = (now: number) => {
+			const dt = this.last ? Math.min(now - this.last, 50) / 1000 : 0;
+			this.last = now;
+			let from = Math.floor(this.head);
+			this.head += SPEED * dt;
+			for (; from < Math.floor(this.head); from++) {
+				this.phase = (this.phase + 1 / this.beat) % 1;
+				const x = from % this.samples.length;
+				this.samples[x] = this.level(x, this.phase);
+			}
+			this.head %= this.samples.length || 1;
+			this.draw();
+			this.raf = requestAnimationFrame(this.frame);
+		};
+
+		private draw() {
+			const c = this.canvas.getContext("2d")!;
+			const { width: w, height: h, head } = this;
+			const y = (x: number) => h * 0.76 - this.samples[x] * h * 0.68;
+			const end = Math.floor(head) - 1;
+			c.clearRect(0, 0, w, h);
+			c.lineWidth = 1.75;
+			c.lineJoin = "round";
+			c.strokeStyle = getComputedStyle(this).getPropertyValue("--accent");
+			// Drawn in short runs so the line fades with age, like phosphor.
+			const run = 12;
+			for (let age = GAP; age < w; age += run) {
+				const from = (end + age) % w;
+				c.globalAlpha = head < 0 ? 0.7 : 0.18 + 0.82 * (age / w) ** 2;
+				c.beginPath();
+				for (let i = 0; i <= run && age + i <= w; i++) {
+					const x = Math.floor(from + i);
+					if (x >= this.samples.length) break;
+					if (i === 0) c.moveTo(x, y(x));
+					else c.lineTo(x, y(x));
+				}
+				c.stroke();
+			}
+			c.globalAlpha = 1;
+			if (end >= 0) {
+				c.fillStyle = c.strokeStyle;
+				c.beginPath();
+				c.arc(end, y(end), 3.5, 0, Math.PI * 2);
+				c.fill();
+			}
+		}
+	}
+
+	if (!customElements.get("hero-trace")) customElements.define("hero-trace", HeroTrace);
+</script>
+
+<style>
+	hero-trace {
+		display: block;
+		margin-inline: calc(50% - 50vw);
+		overflow: hidden;
+	}
+
+	canvas {
+		display: block;
+		width: 100%;
+		height: clamp(4rem, 7vw, 6rem);
+	}
+</style>

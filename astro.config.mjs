@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, fontProviders, sessionDrivers } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import cloudflare from "@astrojs/cloudflare";
@@ -12,11 +12,10 @@ export default defineConfig({
 	integrations: [mdx(), sitemap()],
 	adapter: isVercel
 		? undefined
-		: cloudflare({
-				platformProxy: {
-					enabled: true,
-				},
-			}),
+		: cloudflare({ imageService: "passthrough" }),
+	// The site has no sessions. Without this the adapter asks Cloudflare for a KV
+	// namespace, and preview deploys fail because none exists.
+	session: { driver: sessionDrivers.lruCache() },
 	vite: {
 		plugins: [tailwindcss()],
 	},

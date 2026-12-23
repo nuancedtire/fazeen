@@ -1,4 +1,5 @@
 ---
+import Arrow from "../components/Arrow.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 export const prerender = true;
@@ -6,67 +7,52 @@ export const prerender = true;
 
 <BaseLayout
     title="CV"
-    description="CV of Dr Fazeen Nasser — ST3+ Emergency Medicine clinician at Barts Health NHS Trust, founding engineer of Peerr.io and Aiigent.io, and clinical AI builder."
+    description="CV of Dr Fazeen Nasser, an emergency medicine doctor at Barts Health NHS Trust who builds medical software."
 >
-    <div class="max-w-5xl mx-auto px-6 pt-12 pb-16 md:pt-20 md:pb-24">
+    <div class="container-page pt-12 md:pt-20">
         <!-- Header -->
         <div class="mb-12">
             <div class="flex items-start justify-between gap-6 flex-wrap">
                 <div>
-                    <p class="section-label mb-2">Curriculum Vitae</p>
                     <h1
-                        class="text-[2rem] font-semibold tracking-tight text-fg mb-2"
+                        class="page-title mb-3"
                     >
                         Dr Fazeen Nasser
                     </h1>
-                    <p class="text-[1.0625rem] text-fg-muted">
-                        Emergency Medicine Clinician · Clinical AI & Healthcare
-                        Technology
+                    <p class="lead">
+                        Emergency medicine doctor and medical software developer
                     </p>
-                    <p class="meta text-fg-subtle mt-2">
+                    <p class="meta mt-2">
                         GMC 7741002 · London, E11 · <a
                             href="mailto:me@fazeen.dev"
-                            class="cv-link">me@fazeen.dev</a
+                            class="link">me@fazeen.dev</a
                         >
                     </p>
-                    <p class="meta text-fg-subtle mt-1">
+                    <p class="meta mt-1">
                         <a
                             href="https://linkedin.com/in/fazeen-nasser"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">linkedin.com/in/fazeen-nasser</a
+                            class="link">linkedin.com/in/fazeen-nasser</a
                         > · <a
                             href="https://github.com/nuancedtire"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">github.com/nuancedtire</a
+                            class="link">github.com/nuancedtire</a
                         > · <a
                             href="https://fazeen.dev"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">fazeen.dev</a
+                            class="link">fazeen.dev</a
                         >
                     </p>
                 </div>
                 <a
                     href="/cv.pdf"
                     target="_blank"
-                    class="inline-flex items-center gap-2 px-4 py-2 text-sm text-fg-muted border border-rule rounded-md hover:text-fg hover:border-fg-subtle transition-colors shrink-0"
+                    class="btn no-print"
                 >
-                    <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 13 13"
-                        fill="none"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M6.5 1v7M3.5 5.5l3 3 3-3M1.5 10.5h10"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                    </svg>
+                    <Arrow direction="down" />
                     Download PDF
                 </a>
             </div>
@@ -74,321 +60,237 @@ export const prerender = true;
 
         <!-- Professional Profile -->
         <section
-            class="cv-section"
-            style="border-top: none; margin-top: 0; padding-top: 0;"
+            class="cv-section split"
         >
-            <h2 class="cv-section-label">Professional Profile</h2>
-            <p class="text-[0.9375rem] text-fg-muted leading-[1.8]">
-                ST3+ Trust-grade Emergency Medicine clinician at Barts Health
-                NHS Trust with an unusual parallel skillset in clinical AI and
-                healthcare product delivery. Alongside full-time NHS practice,
-                has independently designed and deployed an AI-powered clinical
-                guidelines retrieval platform for Emergency Departments (<a
+            <h2 class="section-label">Profile</h2>
+            <p class="text-[0.9375rem] text-fg-muted leading-[1.7]">
+                I'm an ST3+ trust-grade emergency medicine doctor at Barts Health
+                NHS Trust. I also design and code medical software. I built Aide, which
+                answers questions from an emergency department's own guidelines (<a
                     href="https://aide.fazeen.dev"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="cv-link">aide.fazeen.dev</a
-                >), serves as Founding Engineer at the clinical AI ventures <a
+                    class="link">aide.fazeen.dev</a
+                >). I was a founding engineer at <a
                     href="https://peerr.io"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="cv-link">Peerr.io</a
+                    class="link">Peerr.io</a
                 > and <a
                     href="https://aiigent.io"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="cv-link">Aiigent.io</a
-                >, and previously scaled a medical education platform to
-                500,000+ users. Active QI co-lead and teacher of medical
-                students and FY2 doctors. Particular interest in the <strong
-                    class="text-fg"
-                    >implementation science of clinical AI</strong
-                > — moving working prototypes through NHS clinical safety, information
-                governance and real-world evaluation into trusted, scalable products.
+                    class="link">Aiigent.io</a
+                >. Before that I was medical lead at an education platform with
+                500,000+ users. I co-led a quality improvement project and I teach
+                medical students and FY2 doctors. I'm most interested in how clinical
+                AI gets through NHS safety, information governance and evaluation
+                into daily use.
             </p>
         </section>
 
         <!-- Current Clinical Post -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">Current Clinical Post</h2>
-            <div class="cv-entry" style="margin-top: 0;">
+        <section class="cv-section split">
+            <h2 class="section-label">Current post</h2>
+            <div class="cv-entry">
                 <p class="cv-role">
-                    Emergency Medicine Clinician (ST3+ Trust Grade)
+                    Emergency medicine doctor (ST3+ trust grade)
                 </p>
-                <p class="cv-org">
-                    Whipps Cross Hospital, Barts Health NHS Trust · Dec 2023 –
-                    present
+                <p class="meta">
+                    Whipps Cross Hospital, Barts Health NHS Trust · Dec 2023 to present
                 </p>
                 <ul class="cv-list">
                     <li>
-                        Delivery of acute and resuscitation-level emergency care
-                        in one of London's busiest adult A&E departments, across
-                        resus, majors and ambulatory care.
+                        I treat patients across resus, majors and ambulatory care in one of London's busiest adult A&E departments.
                     </li>
                     <li>
-                        Independent senior trust-grade decision-making;
-                        supervising and supporting foundation and core-trainee
-                        colleagues on shift.
+                        I make senior decisions independently, and supervise foundation doctors and core trainees on shift.
                     </li>
                     <li>
-                        Co-lead for an ongoing departmental QIP on mental health
-                        pathway compliance; regular teaching of medical students
-                        and FY2 doctors.
+                        I co-led a departmental quality improvement project on mental health pathway compliance. I regularly teach medical students and FY2 doctors.
                     </li>
                 </ul>
             </div>
         </section>
 
         <!-- QI & Clinical Governance -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">
-                Quality Improvement & Clinical Governance
+        <section class="cv-section split">
+            <h2 class="section-label">
+                Quality improvement
             </h2>
-            <div class="cv-entry" style="margin-top: 0;">
+            <div class="cv-entry">
                 <p class="cv-role">
-                    QIP Co-Lead — Mental Health Pathway Compliance in the
-                    Emergency Department
+                    Co-lead, mental health pathway compliance project
                 </p>
-                <p class="cv-org">Whipps Cross A&E · 2024 – present</p>
+                <p class="meta">Whipps Cross A&E · Started 2024</p>
                 <ul class="cv-list">
                     <li>
-                        Co-leading an ongoing quality improvement project with a
-                        departmental colleague, aligned with <strong
-                            class="text-fg"
-                            >Royal College of Emergency Medicine</strong
-                        > standards for the assessment and management of mental health
-                        presentations in the ED.
+                        I ran this project with a colleague. It measured our department against Royal College of Emergency Medicine standards for assessing and managing mental health presentations.
                     </li>
                     <li>
-                        Identified that manual audit data collection was a key
-                        limiter of compliance visibility; designed and deployed
-                        a <strong class="text-fg"
-                            >custom browser-based data-collection tool</strong
-                        > (developed with AI-assisted coding) to streamline capture
-                        for frontline staff.
+                        Entering audit data by hand was limiting what we could measure. I built a browser-based data collection tool for frontline staff, using AI-assisted coding.
                     </li>
                     <li>
-                        Built a dedicated project microsite (<a
+                        I built the project website (<a
                             href="https://qip.fazeen.dev"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">qip.fazeen.dev</a
-                        >) for documentation and dissemination; currently in
-                        data-collection phase, with departmental presentation
-                        and re-audit cycle planned on completion.
+                            class="link">qip.fazeen.dev</a
+                        >). The department used the tool to collect audit data.
                     </li>
                 </ul>
             </div>
         </section>
 
         <!-- Teaching -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">Teaching</h2>
-            <div class="cv-entry" style="margin-top: 0;">
+        <section class="cv-section split">
+            <h2 class="section-label">Teaching</h2>
+            <div class="cv-entry">
                 <ul class="cv-list">
                     <li>
-                        <strong class="text-fg">Medical Students</strong> — regular
-                        bedside and shift-based teaching of Barts and The London School
-                        of Medicine & Dentistry students on A&E placements; clinical
-                        reasoning, procedural skills, emergency presentations.
+                        <strong class="text-fg">Medical students.</strong> I teach students from Barts and The London School of Medicine and Dentistry at the bedside during their A&E placements. We cover clinical reasoning, procedures and emergency presentations.
                     </li>
                     <li>
                         <strong class="text-fg"
-                            >Foundation Year 2 Doctors</strong
-                        > — clinical supervision and procedural sign-off during A&E
-                        rotations; informal mentorship on QI methodology, documentation
-                        and management of the undifferentiated patient.
+                            >FY2 doctors.</strong> I supervise them and sign off procedures during their A&E rotations. I also advise them on quality improvement methods and documentation.
                     </li>
                 </ul>
             </div>
         </section>
 
-        <!-- Previous Clinical Experience -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">Previous Clinical Experience</h2>
-            <div class="cv-entry" style="margin-top: 0;">
-                <p class="cv-role">Family Physician</p>
-                <p class="cv-org">
+        <!-- Previous clinical posts -->
+        <section class="cv-section split">
+            <h2 class="section-label">Previous clinical posts</h2>
+            <div class="cv-entry">
+                <p class="cv-role">Family physician</p>
+                <p class="meta">
                     City Dental Clinic & Diagnostic Centre, Kerala, India · Jul
-                    2022 – Apr 2023
+                    2022 to Apr 2023
                 </p>
                 <ul class="cv-list">
                     <li>
-                        Independent primary care in a resource-limited setting;
-                        led implementation of a full Electronic Health Record
-                        system in a previously paper-based practice, achieving
-                        100% staff adoption.
+                        I provided primary care independently in a small clinic. I led its move from paper to a full electronic health record, which 100% of staff adopted.
                     </li>
                 </ul>
             </div>
             <div class="cv-entry">
-                <p class="cv-role">Medical Doctor (Internship)</p>
-                <p class="cv-org">
-                    Kasturba Medical College, Manipal, India · Mar 2018 – Sep
+                <p class="cv-role">Medical doctor (internship)</p>
+                <p class="meta">
+                    Kasturba Medical College, Manipal, India · Mar 2018 to Sep
                     2019
                 </p>
                 <ul class="cv-list">
                     <li>
-                        Statutory rotations across medicine, surgery,
-                        paediatrics, O&G and primary care. Case report on Fahr's
-                        disease subsequently presented at a medical conference,
-                        Newcastle (2021).
+                        I rotated through medicine, surgery, paediatrics, O&G and primary care. I later presented a case report on Fahr's disease at a medical conference in Newcastle (2021).
                     </li>
                 </ul>
             </div>
         </section>
 
         <!-- Clinical AI & Healthcare Technology -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">
-                Clinical AI & Healthcare Technology
+        <section class="cv-section split">
+            <h2 class="section-label">
+                Medical software
             </h2>
             <p
-                class="text-[0.8125rem] text-fg-subtle italic mb-5 leading-relaxed"
+                class="text-[0.9375rem] text-fg-muted leading-[1.7] mb-6"
             >
-                A portfolio bridging frontline clinical practice with
-                independent delivery of production AI and digital-health
-                systems. Where technical stack is listed, code was written by
-                the applicant.
+                I wrote the code for every project that lists its technical stack.
             </p>
 
-            <div class="cv-entry" style="margin-top: 0;">
+            <div class="cv-entry">
                 <p class="cv-role">
-                    Aide — AI-Assisted Clinical Guideline Retrieval Platform for
-                    EDs
+                    Aide, guideline search for emergency departments
                 </p>
-                <p class="cv-org">
+                <p class="meta">
                     Independent project · <a
                         href="https://aide.fazeen.dev"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="cv-link">aide.fazeen.dev</a
-                    > · 2025 – present
+                        class="link">aide.fazeen.dev</a
+                    > · Started 2025, completed
                 </p>
                 <ul class="cv-list">
                     <li>
-                        Clinician-built <strong class="text-fg"
-                            >retrieval-augmented generation (RAG)</strong
-                        > platform enabling ED staff to query local guidelines, pathways,
-                        contact numbers and equipment locations in plain English,
-                        with source-cited responses. Retrieves and presents information
-                        only — does not triage, diagnose, or recommend treatment.
+                        You ask in plain English about local guidelines, pathways, contact numbers and equipment locations. Aide answers from the uploaded documents and cites the source. It does not triage, diagnose or recommend treatment.
                     </li>
                     <li>
-                        Stack: React 19, Convex real-time database, LLM-based
-                        agent with automated PDF/DOCX ingestion, confidence
-                        scoring, clinician feedback capture, usage analytics and
-                        audit trail. Administrator-driven content updates
-                        without IT involvement.
-                    </li>
-                    <li>
-                        Reviewed by proposed fellowship supervisor; undergoing
-                        enhancement ahead of the proposed <strong
-                            class="text-fg"
-                            >InnovateMD 2026 NHS deployment, clinical safety
-                            case and mixed-methods evaluation</strong
-                        >.
+                        Stack: React 19, Convex and an LLM agent using retrieval-augmented generation (RAG). It reads PDF and DOCX files, scores its confidence, collects clinician feedback and keeps an audit trail. Administrators update content without IT.
                     </li>
                 </ul>
             </div>
 
             <div class="cv-entry">
-                <p class="cv-role">Founding Engineer — Peerr.io / Aiigent.io</p>
-                <p class="cv-org">
-                    AI-powered clinical networking & workflow tooling · 2023 –
-                    present
+                <p class="cv-role">Founding engineer, Peerr.io and Aiigent.io</p>
+                <p class="meta">
+                    Networking and workflow tools for clinicians · Started 2023
                 </p>
                 <ul class="cv-list">
                     <li>
-                        Founding engineer on Peerr.io, a secure regulated
-                        professional network for health and life sciences; <strong
-                            class="text-fg"
-                            >15,000+ registered users, ~3,000 MAU</strong
-                        >. Shipped LLM-powered features (news summarisation, job
-                        screening, content curation) using structured outputs
-                        and prompt engineering tuned for clinical accuracy.
+                        Peerr.io is a professional network for health and life sciences. While I worked on it, it had <strong class="text-fg">15,000+ registered users and about 3,000 active each month</strong>. I built its LLM features for news summaries, job screening and content curation.
                     </li>
                     <li>
-                        Co-building the sister platform Aiigent.io on a common
-                        technical foundation, hosting clinical workflow tools
-                        including <strong class="text-fg">Compass</strong> (<a
+                        I co-built its sister platform, Aiigent.io, which hosts clinical workflow tools including <strong class="text-fg">Compass</strong> (<a
                             href="https://compass.aiigent.io"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">compass.aiigent.io</a
+                            class="link">compass.aiigent.io</a
                         >) and <strong class="text-fg">NEA</strong> (<a
                             href="https://nea.aiigent.io"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">nea.aiigent.io</a
+                            class="link">nea.aiigent.io</a
                         >).
                     </li>
                     <li>
-                        Responsible for SOC 2 and GDPR compliance posture across
-                        the platform: data handling, consent and content
-                        moderation appropriate to a clinical user base.
+                        I was responsible for SOC 2 and GDPR compliance, which covered data handling, consent and content moderation.
                     </li>
                 </ul>
             </div>
 
             <div class="cv-entry">
-                <p class="cv-role">Consultant, Medical Operations & Product</p>
-                <p class="cv-org">
-                    DailyRounds / Marrow, Bengaluru, India · Dec 2019 – Jun 2022
+                <p class="cv-role">Consultant, medical operations and product</p>
+                <p class="meta">
+                    DailyRounds / Marrow, Bengaluru, India · Dec 2019 to Jun 2022
                 </p>
                 <ul class="cv-list">
                     <li>
-                        Scaled India's leading medical education platform for
-                        NEET-PG exam preparation to <strong class="text-fg"
-                            >500,000+ users</strong
-                        >; led a cross-functional team of 20+ medical editors
-                        across four specialty teams with structured review and
-                        QA processes.
+                        I was medical lead at an education platform for the NEET-PG exam as it grew to <strong class="text-fg">500,000+ users</strong>. I led 20+ medical editors across four specialty teams and set up their review process.
                     </li>
                     <li>
-                        Designed and launched the flagship "Pearls" feature
-                        (indexed, searchable clinical content); acted as primary
-                        clinical liaison between engineering and physician
-                        users, translating workflow into product requirements.
+                        I designed and launched "Pearls", a searchable index of short clinical notes. I was the main link between the engineers and the doctors using the product.
                     </li>
                 </ul>
             </div>
 
             <div class="cv-entry">
-                <p class="cv-role">Independent Healthcare AI Portfolio</p>
-                <p class="cv-org">Sole developer · 2018 – present</p>
+                <p class="cv-role">Independent projects</p>
+                <p class="meta">Sole developer · 2018 to present</p>
                 <ul class="cv-list">
                     <li>
-                        <strong class="text-fg">NeurallyMed</strong> (2022–23) — AI-powered
-                        PLAB exam preparation platform; acquired 2023. <strong
-                            class="text-fg">AskNICE</strong
-                        > (2023) — RAG conversational interface over NICE clinical
-                        guidelines. <strong class="text-fg">Leanifi</strong> (<a
+                        <strong class="text-fg">2026.</strong> Take a Breath, a browser game about Resus. EasyG, an ECG teaching tool with a 3D heart. Chairside, speaking practice for the ORE Part 2 dental exam.
+                    </li>
+                    <li>
+                        <strong class="text-fg">2022 to 2024.</strong> NeurallyMed, an exam platform for doctors taking PLAB, acquired in 2023. AskNICE, which answers questions from the NICE guidelines. Leanifi, a fitness and nutrition assistant (<a
                             href="https://leanifi.fazeen.dev"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cv-link">leanifi.fazeen.dev</a
-                        >) — AI-powered fitness and nutrition assistant.
+                            class="link">leanifi.fazeen.dev</a
+                        >).
                     </li>
                     <li>
-                        <strong class="text-fg">CXR Triage System</strong> (2018)
-                        — convolutional neural network (PyTorch) for chest X-ray prioritisation.
-                        <strong class="text-fg"
-                            >ET Tube Placement Detector</strong
-                        > (2019) — deep-learning tool for neonatal intubation verification.
-                        <strong class="text-fg">MIT COVID-19 Hackathon</strong> (2020)
-                        — team 2nd place in clinical AI triage track.
+                        <strong class="text-fg">2018 to 2020.</strong> A neural network that sorts chest X-rays by urgency. A prototype that checks breathing tube placement on newborn X-rays. Second place in the clinical AI triage track at the MIT COVID-19 Hackathon.
                     </li>
                 </ul>
             </div>
         </section>
 
         <!-- Qualifications -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">
-                Qualifications, Certifications & Skills
+        <section class="cv-section split">
+            <h2 class="section-label">
+                Qualifications and skills
             </h2>
-            <div class="cv-skills" style="margin-top: 0;">
+            <div class="space-y-3 text-[0.9375rem] text-fg-muted leading-[1.7]">
                 <p>
                     <strong class="text-fg">Medical:</strong> MBBS, Kasturba Medical
                     College, Manipal (2019). GMC: 7741002, Full Registration with
@@ -397,38 +299,74 @@ export const prerender = true;
                 </p>
                 <p>
                     <strong class="text-fg">Technical:</strong> Python, TypeScript,
-                    React; LLMs, prompt engineering, RAG; EHR implementation and clinical
-                    decision support design; SOC 2 and GDPR compliance for healthcare
+                    React; LLMs, prompt engineering, RAG; EHR implementation; SOC 2 and GDPR compliance for healthcare
                     software.
                 </p>
                 <p>
-                    <strong class="text-fg">Product & leadership:</strong> user research,
-                    cross-functional team leadership, clinical-to-technical translation,
-                    agile delivery.
+                    <strong class="text-fg">Product:</strong> user research, team leadership, writing product requirements from clinical needs.
                 </p>
             </div>
         </section>
 
         <!-- Achievements -->
-        <section class="cv-section">
-            <h2 class="cv-section-label">
-                Selected Achievements & Publications
+        <section class="cv-section split">
+            <h2 class="section-label">
+                Achievements
             </h2>
-            <div class="cv-entry" style="margin-top: 0;">
+            <div class="cv-entry">
                 <ul class="cv-list">
                     <li>
                         <strong class="text-fg"
-                            >Acquisition of NeurallyMed (2023)</strong
-                        > — independently built AI-powered PLAB exam preparation platform
-                        successfully acquired.
+                            >NeurallyMed.</strong> An exam platform I built independently, acquired in 2023.
                     </li>
                     <li>
                         <strong class="text-fg"
-                            >Fahr's disease — a case report.</strong
-                        > Presentation, medical conference, Newcastle (2021).
+                            >Fahr's disease, a case report.</strong> Presented at a medical conference, Newcastle (2021).
                     </li>
                 </ul>
             </div>
         </section>
     </div>
 </BaseLayout>
+
+<style is:global>
+	@media print {
+		@page {
+			size: A4;
+			margin: 12mm 14mm;
+		}
+		body > header,
+		body > footer,
+		.no-print {
+			display: none !important;
+		}
+		html {
+			font-size: 10px;
+			background: #fff;
+			print-color-adjust: exact;
+		}
+		body {
+			display: block;
+			background: #fff;
+		}
+		.container-page {
+			max-width: none;
+			padding: 0;
+		}
+		.cv-section {
+			margin-top: 1rem;
+			padding-top: 1rem;
+		}
+		.cv-entry,
+		.cv-list li {
+			break-inside: avoid;
+		}
+		.cv-entry + .cv-entry {
+			margin-top: 1rem;
+		}
+		.cv-role,
+		.section-label {
+			break-after: avoid;
+		}
+	}
+</style>

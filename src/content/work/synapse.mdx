@@ -1,0 +1,39 @@
+---
+title: "Synapse"
+tagline: "An iPhone app for revising the MRCEM Primary exam."
+role: "Independent"
+period: "2026 to present"
+status: "Work in progress"
+stack: ["Swift", "SwiftUI", "iOS", "iPadOS"]
+order: 4
+featured: true
+---
+
+import PhoneShowcase from "../../components/PhoneShowcase.astro";
+
+## What it is
+
+Synapse is a SwiftUI study app for MRCEM Primary, the first exam in UK emergency medicine training. It has a daily study set, practice questions, revision notes and progress tracking. It works offline.
+
+<PhoneShowcase
+  label="Synapse app screens"
+  screens={[
+    { src: "/synapse/today-light.webp", title: "Today", text: "A fixed set for the day, with one button to start.", alt: "Synapse Today page with a mixed practice set, a start button and today's coverage" },
+    { src: "/synapse/library.webp", title: "Library", text: "Revision notes by subject, each with an engraved illustration.", alt: "Synapse notes library with illustrated subject cards" },
+    { src: "/synapse/today-dark.webp", title: "Dark mode", text: "The Today page, for night shifts.", alt: "Synapse Today page in dark mode" },
+    { src: "/synapse/search.webp", title: "Search", text: "Topics, notes and questions in one place.", alt: "Synapse search page with browse categories" },
+  ]}
+/>
+
+## How it works
+
+- **Today** sets a fixed amount of work each day and splits it into short rounds. If you add an exam date, it plans the topics for you.
+- **Practice** has custom sets and timed mocks. Questions you get wrong come back later for spaced review.
+- **Library** holds revision notes by subject and topic, with the key points first.
+- **Progress** tracks coverage, accuracy and streaks.
+
+A question hides its topic until you answer, because the topic is a hint. If you leave a session unfinished, the app saves it.
+
+## Where it's at
+
+It is a work in progress. The app runs on iPhone and iPad. I am still revising the design and content, and it is not publicly available yet.

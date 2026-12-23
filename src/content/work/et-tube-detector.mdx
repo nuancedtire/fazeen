@@ -1,49 +1,44 @@
 ---
 title: "ET Tube Placement Detector"
-tagline: "A Mask R-CNN prototype for neonatal endotracheal tube verification on chest X-rays."
+tagline: "A prototype that checks breathing tube placement on newborn chest X-rays."
 role: "Independent"
 period: "2019"
 status: "Prototype"
 stack: ["Mask R-CNN", "PyTorch", "Deep Learning"]
-order: 4
-featured: true
+order: 8
+featured: false
 ---
+
 ## What it was
 
-This was a prototype Mask R-CNN system built to detect endotracheal tubes on neonatal chest X-rays and flag whether placement looked correct. It was one of the earliest clinical AI projects built as a proof of concept, before the difference between a model demo and a clinically safe workflow was fully understood.
+A Mask R-CNN prototype that found endotracheal tubes on neonatal chest X-rays and flagged whether the position looked correct. I made it as a proof of concept in 2019, before I understood the difference between a model demo and a safe clinical workflow.
 
-## What we built
+## How it worked
 
-The project used a Mask R-CNN style pipeline to localize the tube and produce image-level detections on chest radiographs. The report also includes the supporting architecture diagrams we used to reason about the workflow, including a vision-to-network concept figure and a Region Proposal Network diagram.
+The model located the tube and drew its detections on the X-ray. These diagrams show the overall pipeline and the Region Proposal Network, which picks the areas to examine before classifying them.
 
-## Model view
+![Model architecture diagram](/et-tube-architecture.webp)
 
-These figures show the technical side of the project: how the detection pipeline was framed and how the regions of interest were proposed before classification.
-
-![Model architecture diagram](/65.png)
-
-![Region Proposal Network diagram](/90.png)
+![Region Proposal Network diagram](/et-tube-rpn.webp)
 
 ## X-ray outputs
 
-These images show the kind of radiographs the prototype was meant to inspect, including correctly placed tubes, model overlays, and harder cases with dense annotations.
+**A detected tube with its confidence label.**
 
-**Clean ET tube detection with a confidence label.**
+![ET tube detection output](/et-tube-detection.webp)
 
-![ET tube detection output](/96.png)
+**A chest X-ray with the regions of interest marked.**
 
-**Chest X-ray with highlighted regions of interest.**
+![Chest X-ray with ROI](/et-tube-roi.webp)
 
-![Chest X-ray with ROI](/63.png)
+**Model outputs across several X-rays.**
 
-**Grid of model outputs across multiple radiographs.**
-
-![Grid of model outputs](/83.png)
+![Grid of model outputs](/et-tube-grid.webp)
 
 ## What it taught me
 
-The main lesson was that clinical AI is not just about detection accuracy. The harder problems are consistency, workflow fit, and deciding when a model is good enough to be trusted in a high-stakes setting.
+Detection accuracy was the easier part. It is harder to get consistent results, to fit the tool into a clinical workflow, and to decide when a model is good enough to trust.
 
-## Why it is deprecated
+## Where it's at
 
-This project is now presented as a historical prototype rather than an active tool. It reflects an early stage in the work: useful for learning, important to show, but not something to position as production-ready clinical software.
+I no longer work on it. It is here as a record and is not suitable for clinical use.
