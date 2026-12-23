@@ -23,6 +23,7 @@ Visitors arrive from a shared link, LinkedIn or a CV, on phone or desktop. Produ
 - Current work, as confirmed in December 2026: full-time A&E at Whipps Cross, and Resus teaching games.
 - Lead with Take a Breath, then EasyG, Chairside and Synapse. Synapse is a work in progress.
 - Rejuvence is to be added later.
+- Aide and the QIP tool are completed. Peerr, Aiigent and the mental health project are past work. Do not advertise availability for work.
 
 ## Brand Commitments
 - No photo of Fazeen on the site.
